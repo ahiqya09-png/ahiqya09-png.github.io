@@ -346,7 +346,7 @@ figure{border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.5);box-shado
 .grp .row:active{background:var(--press),rgba(255,255,255,.07)}
 .grp .row.static{opacity:1}
 .row.done .num{background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.7),transparent 52%),#FFC24A;color:transparent;position:relative}
-.row.done .num::after{content:'';position:absolute;left:14px;top:8px;width:8px;height:15px;border:solid #2A0A05;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.row.done .num::after{content:'';position:absolute;inset:0;width:auto;height:auto;border:0;transform:none;background:#2A0A05;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.6l4.1 4.1L18.2 8' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/78% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.6l4.1 4.1L18.2 8' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/78% no-repeat}
 .num{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 6px rgba(0,0,0,.2),0 6px 14px -4px var(--glow)}
 .search{border:0;box-shadow:var(--glass-sh);background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border-radius:99px;padding:15px 22px}
 /* ---------- barra superior: botÃ³n atrÃ¡s + tÃ­tulo en cÃ¡psulas ---------- */
@@ -819,6 +819,32 @@ h1,h1.cname{font-size:26px;line-height:1.16;letter-spacing:-.03em;overflow-wrap:
 .dp.ptoday.pdone .dbx{border-color:rgba(255,245,230,.75)}
 .dp.pfut span{color:#FFE3CC;opacity:.95}
 
+/* — Hoy: jerarquía de la tarjeta principal —
+   Un solo protagonista: el nombre de la sesión. El progreso semanal baja a
+   segunda fila (número contenido + anillo pequeño) y los números usan cifras
+   tabulares para que no bailen. Solo afecta a la tarjeta de Hoy. */
+#hoy .hero2:not(.donecard){padding:20px 18px 18px}
+#hoy .hero2:not(.donecard) .h2top{margin-bottom:14px}
+#hoy .hero2:not(.donecard) .chip{font-size:11.5px;padding:5px 11px;letter-spacing:.01em}
+#hoy .hero2:not(.donecard) .h2lbl{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,243,232,.78)}
+#hoy .hero2:not(.donecard) .h2tt{font:700 24px/1.1 var(--fd);letter-spacing:-.04em;margin:8px 0 0;text-wrap:balance}
+#hoy .hero2:not(.donecard) .h2s{font-size:13.5px;line-height:1.4;margin:8px 0 0;color:#F5E4D9;opacity:1}
+#hoy .hero2:not(.donecard) .h2statrow{margin:18px 0 0;padding-top:12px;border-top:1px solid rgba(255,225,190,.18)}
+#hoy .hero2:not(.donecard) .h2stat{display:flex;flex-direction:column;gap:7px}
+#hoy .hero2:not(.donecard) .h2stat b{font:700 28px/1 var(--fd);letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-feature-settings:'tnum';color:#FFF8F1}
+#hoy .hero2:not(.donecard) .h2stat span{margin-top:0;font-size:12.5px;line-height:1.3;color:rgba(255,243,232,.82);opacity:1}
+#hoy .hero2:not(.donecard) .wkr{width:84px;height:84px}
+#hoy .hero2:not(.donecard) .wkr .trk,#hoy .hero2:not(.donecard) .wkr .prg{stroke-width:10}
+#hoy .hero2:not(.donecard) .wkr>div b{font:700 16px var(--font);letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:rgba(255,243,232,.9)}
+#hoy .hero2:not(.donecard) .dps{margin:14px 0 0;gap:4px}
+#hoy .hero2:not(.donecard) .dp .dbx{height:38px;max-width:38px;border-radius:13px;background:rgba(255,243,232,.08);border-color:rgba(255,225,190,.22);font-size:13px;font-variant-numeric:tabular-nums}
+#hoy .hero2:not(.donecard) .dp span{font-size:11.5px;letter-spacing:.02em;color:rgba(255,243,232,.8);font-variant-numeric:tabular-nums}
+#hoy .hero2:not(.donecard) .dp.ptoday span{color:#FFD66A}
+#hoy .hero2:not(.donecard) .dp.ptoday .dbx{border-color:#FFD66A;box-shadow:inset 0 0 0 1px rgba(255,214,106,.18)}
+#hoy .hero2:not(.donecard) .h2act{margin-top:14px}
+#hoy .hero2:not(.donecard) .h2act .cta{min-height:54px;font-weight:700;font-size:16.5px}
+#hoy .hero2:not(.donecard) .h2l{margin-top:12px;font-size:13px;color:rgba(255,243,232,.85)}
+
 /* â€” Hoy: Â«PrÃ³ximos dÃ­asÂ» en UNA tarjeta de cristal â€” */
 .pdays{position:relative;margin:0 0 16px;border-radius:26px;overflow:hidden;border:1px solid rgba(255,225,190,.22);
  background:linear-gradient(135deg,rgba(255,235,215,.20),rgba(255,235,215,.06));
@@ -867,8 +893,8 @@ h1,h1.cname{font-size:26px;line-height:1.16;letter-spacing:-.03em;overflow-wrap:
 .cntcaps button[data-r="1"],.cntcaps button[data-w="0.5"]{color:#FFD66A}
 .cntcaps button:active{background:rgba(255,235,215,.1)}
 .cntcaps svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-.cntcaps.sm{height:38px;border-radius:19px}
-.cntcaps.sm button{width:42px;height:38px}
+.cntcaps.sm{height:44px;border-radius:22px}
+.cntcaps.sm button{width:44px;height:44px}
 .cntcaps.sm svg{width:18px;height:18px}
 .setmain .wt{display:flex;align-items:center;gap:10px;width:100%;margin-top:2px}
 .setmain .wt .sl{flex:none;width:auto;font:700 12px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);opacity:.95}
@@ -2367,6 +2393,897 @@ html[data-anim=full] .a-glint.run::before{animation:mv-sheen 520ms var(--mv-glid
   html[data-anim=full] .pg.ex .figs.car .fcar>figure.on{
     opacity:1;pointer-events:auto}
 }
+
+/* ====
+   MOTION V3 · «BRASA VIVA 3»  (anim_v3.css)
+   Pegar al FINAL del CSS, después de «SESIÓN 15».
+   Extiende MOTION V2 y V2.5: no borra sus reglas, las reemplaza por orden
+   de aparición o igualando especificidad (cada bloque indica a quién sustituye).
+   · Solo se animan transform / translate / scale / opacity.
+   · Todo lo animado vive bajo html[data-anim=full]. Las clases html.mv3-lens
+     y html.mv3-bg solo las pone anim_v3.js en modo completo y sin
+     prefers-reduced-motion.
+   · Bucles infinitos solo en el fondo (.aur3 y .brs3, capas fixed); se
+     pausan con html.paused y no existen en lite.
+   ==== */
+
+/* ---- 0 · TOKENS: amplían los --mv-* (no se modifica ninguno existente) ---- */
+:root{
+  --mv-drift:cubic-bezier(.45,.05,.55,.95); /* deriva lenta ida y vuelta del fondo */
+  --mv-count:720ms;                         /* duración única de los count-up (la lee anim_v3.js) */
+  --mv-flash:460ms;                         /* destello de la lente al llegar */
+  --mv-press-in:var(--mv-tap);              /* hundir un control */
+  --mv-press-out:var(--mv-4);               /* volver con resorte */
+  --mv-par-1:.035;                          /* paralaje aurora (px de fondo por px de scroll) */
+  --mv-par-2:.06;                           /* paralaje brasas lejanas */
+  --mv-par-3:.12;                           /* paralaje brasas cercanas */
+  --mv-aur-1:rgba(120,10,8,.55);            /* granate: arriba, OSCURECE (ayuda al contraste) */
+  --mv-aur-2:rgba(214,44,28,.42);           /* rojo brasa */
+  --mv-aur-3:rgba(255,128,28,.32);          /* naranja: solo mitad inferior */
+  --mv-aur-4:rgba(255,196,64,.16);          /* ámbar muy suave: abajo */
+}
+
+/* ---- 1 · RENDIMIENTO (todos los modos) ----
+   Reemplaza `html{transition:--pc 1s ease}` de LIQUID GLASS 2. --pc está
+   registrada con inherits:true: animarla en <html> recalcula el estilo de
+   todo el documento en cada frame durante 1 s. Ahora el color cambia al instante. */
+html{transition:none}
+
+/* ---- 2 · CAMBIO DE PANTALLA ----
+   Reemplaza mv-page-fwd / mv-page-back de V2.5. Animar opacity en la .pg la
+   convierte en «backdrop root»: durante el fundido el cristal de las tarjetas
+   no ve la aurora y al terminar «salta». Ahora la página solo se desliza; el
+   fundido lo hacen las piezas (.a-st/.a-in existentes) y la cabecera, que es
+   texto sin cristal y sí se puede fundir. */
+html[data-anim=full] .pg.on.a-pin-fwd,
+html[data-anim=full] .pg.on.a-pin-back{animation:mv3-page-fwd var(--mv-page) var(--mv-glide) both}
+html[data-anim=full] .pg.on.a-pin-back{animation-name:mv3-page-back}
+html[data-anim=full] .pg.on:is(.a-pin-fwd,.a-pin-back)>:is(header,.exhead){animation:mv-fade 180ms linear both}
+@keyframes mv3-page-fwd{from{translate:0 12px}to{translate:0 0}}
+@keyframes mv3-page-back{from{translate:0 -8px}to{translate:0 0}}
+
+/* ---- 3 · BARRA INFERIOR «LIQUID GLASS» ----
+   anim_v3.js crea <span class="lv3"> en nav.bar y pone html.mv3-lens.
+   La lente antigua (.lens) se oculta; sin JS o en lite vuelve sola. */
+html.mv3-lens nav.bar .lens{display:none}
+html.mv3-lens nav.bar{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+html.mv3-lens nav.bar a{-webkit-touch-callout:none}
+.lv3{position:absolute;left:0;top:6px;bottom:6px;width:0;z-index:0;border-radius:29px;pointer-events:none;overflow:hidden;
+  transform-origin:50% 50%;will-change:transform;
+  border:1px solid rgba(255,214,106,.6);
+  background:linear-gradient(rgba(58,8,7,.3),rgba(58,8,7,.3)),linear-gradient(180deg,rgba(255,170,60,.38),rgba(255,120,30,.24));
+  box-shadow:0 0 18px -4px rgba(255,140,30,.55),inset 0 1px 0 rgba(255,245,230,.4);
+  transition:opacity 150ms linear}
+.lv3.off{opacity:0}
+/* brillo especular fijo en el borde (no se anima) */
+.lv3::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,250,235,.85),rgba(255,245,230,.1) 30%,rgba(255,245,230,0) 60%,rgba(255,245,230,.45));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+/* reflejo interior: media luna clara arriba */
+.lv3::after{content:'';position:absolute;left:10%;right:10%;top:1px;height:46%;border-radius:999px 999px 40% 40%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,248,235,.32),rgba(255,248,235,0))}
+/* destello al llegar: una banda de luz cruza una vez (f1/f2 alternan para
+   reiniciar la animación sin forzar un reflow) */
+.lv3-f{position:absolute;top:-20%;bottom:-20%;left:0;width:60%;opacity:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,246,225,.75) 50%,transparent);transform:translateX(-120%) rotate(8deg)}
+html[data-anim=full] .lv3.f1 .lv3-f{animation:mv3-flash1 var(--mv-flash) var(--mv-glide)}
+html[data-anim=full] .lv3.f2 .lv3-f{animation:mv3-flash2 var(--mv-flash) var(--mv-glide)}
+@keyframes mv3-flash1{0%{opacity:0;transform:translateX(-120%) rotate(8deg)}20%{opacity:1}100%{opacity:0;transform:translateX(220%) rotate(8deg)}}
+@keyframes mv3-flash2{0%{opacity:0;transform:translateX(-120%) rotate(8deg)}20%{opacity:1}100%{opacity:0;transform:translateX(220%) rotate(8deg)}}
+/* El ÚNICO backdrop-filter extra: valores fijos, nunca animados. nav.bar ya
+   tiene backdrop-filter, así que la lente refracta el cristal de la barra. */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html.mv3-lens .lv3{-webkit-backdrop-filter:blur(2px) saturate(190%) brightness(1.14);backdrop-filter:blur(2px) saturate(190%) brightness(1.14);
+    background:linear-gradient(rgba(58,8,7,.22),rgba(58,8,7,.22)),linear-gradient(180deg,rgba(255,170,60,.32),rgba(255,120,30,.18))}
+}
+@media (prefers-reduced-transparency:reduce){
+  html.mv3-lens .lv3{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(120,40,10,.95)}
+}
+/* icono: leve magnificación SIN animación propia (reemplaza mv-navpop de V2.5
+   con la lente nueva activa: la barra solo suma lente + destello) */
+html.mv3-lens nav.bar a.on svg,
+html.mv3-lens nav.bar a.mv3-hov svg{animation:none;scale:1.1}
+html.mv3-lens nav.bar a:active svg{transform:none}
+
+/* insignias sobre iconos (racha, etc.). Visibles en todos los modos; el pop
+   solo en completo. #2A0A05 sobre #FFD66A ≈ 12:1 */
+.mv3-badge{position:absolute;z-index:2;top:5px;left:calc(50% + 5px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;
+  display:grid;place-items:center;font:800 11px/1 var(--font);font-variant-numeric:tabular-nums;color:#2A0A05;background:#FFD66A;
+  box-shadow:0 0 0 2px rgba(46,5,5,.92);pointer-events:none}
+.mv3-badge.dot{min-width:9px;width:9px;height:9px;padding:0;top:9px;left:calc(50% + 8px)}
+html[data-anim=full] .mv3-badge.p1{animation:mv3-badge1 520ms var(--mv-bounce)}
+html[data-anim=full] .mv3-badge.p2{animation:mv3-badge2 520ms var(--mv-bounce)}
+@keyframes mv3-badge1{0%{scale:.2;opacity:0}40%{opacity:1}100%{scale:1;opacity:1}}
+@keyframes mv3-badge2{0%{scale:.2;opacity:0}40%{opacity:1}100%{scale:1;opacity:1}}
+
+/* ---- 4 · FONDO VIVO ----
+   Sustituye los 2 orbes (.aur i) y las 14 brasas (.brs) cuando anim_v3.js
+   pone html.mv3-bg. El degradado base de .aur (medido AA en SESIÓN 4) sigue debajo. */
+html[data-anim=full].mv3-bg .aur i,html[data-anim=full].mv3-bg .brs{display:none}
+.aur3{position:fixed;left:0;right:0;top:-40px;bottom:-90px;z-index:-2;overflow:hidden;pointer-events:none;contain:strict}
+.aur3 b{position:absolute;width:74vmax;height:74vmax;border-radius:50%;will-change:transform}
+.aur3 b:nth-child(1){left:-24vmax;top:-30vmax;background:radial-gradient(closest-side,var(--mv-aur-1),transparent);animation:mv3-b1 27s var(--mv-drift) -6s infinite alternate}
+.aur3 b:nth-child(2){right:-30vmax;top:8vh;background:radial-gradient(closest-side,var(--mv-aur-2),transparent);animation:mv3-b2 33s var(--mv-drift) -19s infinite alternate}
+.aur3 b:nth-child(3){left:-12vmax;bottom:-30vmax;background:radial-gradient(closest-side,var(--mv-aur-3),transparent);animation:mv3-b3 30s var(--mv-drift) -11s infinite alternate}
+.aur3 b:nth-child(4){right:-20vmax;bottom:-36vmax;background:radial-gradient(closest-side,var(--mv-aur-4),transparent);animation:mv3-b4 39s var(--mv-drift) -27s infinite alternate}
+@keyframes mv3-b1{to{transform:translate3d(30vw,14vh,0) scale(1.18)}}
+@keyframes mv3-b2{to{transform:translate3d(-34vw,22vh,0) scale(.86)}}
+@keyframes mv3-b3{to{transform:translate3d(36vw,-18vh,0) scale(1.24)}}
+@keyframes mv3-b4{to{transform:translate3d(-28vw,-26vh,0) scale(1.1)}}
+/* brasas: 2 profundidades (lejanas pequeñas/lentas, cercanas grandes/rápidas).
+   El halo va en el degradado, no en box-shadow. */
+.brs3{position:fixed;left:0;right:0;top:0;height:calc(100vh + 200px);z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+.brs3 i{position:absolute;left:var(--x);top:100%;width:calc(var(--s) * 3);height:calc(var(--s) * 3);margin-left:calc(var(--s) * -1.5);
+  border-radius:50%;opacity:0;will-change:transform,opacity;
+  background:radial-gradient(circle,#FFF1C2 0 16%,rgba(255,170,60,.95) 30%,rgba(255,120,30,0) 68%);
+  animation:mv3-rise var(--t) linear var(--d) infinite}
+.brs3.far i{background:radial-gradient(circle,#FFD66A 0 18%,rgba(255,138,31,.7) 34%,rgba(255,120,30,0) 68%)}
+@keyframes mv3-rise{
+  0%{opacity:0;transform:translate3d(0,0,0) scale(.6)}
+  10%{opacity:var(--o)}
+  35%{transform:translate3d(var(--dx),calc(-35vh - 70px),0) scale(1)}
+  70%{opacity:calc(var(--o) * .75);transform:translate3d(calc(var(--dx) * -.6),calc(-70vh - 140px),0) scale(.85)}
+  100%{opacity:0;transform:translate3d(calc(var(--dx) * .3),calc(-100vh - 220px),0) scale(.4)}}
+html.paused .aur3 b,html.paused .brs3 i{animation-play-state:paused}
+html[data-anim=lite] .aur3,html[data-anim=lite] .brs3{display:none}
+
+/* ---- 5 · TOQUE COHERENTE ----
+   Reemplaza las transiciones de toque de V2 (bloque 3) y de V2.5 (bloque 3).
+   Ojo: la regla de V2.5 `:is(.cta,.cta2,.chk,.back)` (160 ms) NUNCA se
+   aplicaba, porque la lista de V2 tiene más especificidad (.row:not(.static)
+   cuenta 0,2,0). Esta usa la misma lista, así que gana por orden.
+   Se quitan del toque las transiciones de --pa, background-color, box-shadow
+   y color (pintaban en cada frame): el resaltado sigue, pero instantáneo. */
+html[data-anim=full] :is(.btn,.row:not(.static),.prow,.chipb,.btn2,.rb,.rest,.cta,.cta2,.np,.chk,.stp button,.repst,.cbtn,.back,.xl,.dchip,.pd-row,.gear,.seg button,.tcchip,.hpill.tn,.calgo,.wurow,.calback,.cntcaps button,.actbar .ab){
+  transition:scale var(--mv-press-out) var(--mv-spring),transform var(--mv-press-out) var(--mv-spring)}
+html[data-anim=full] :is(.btn,.row:not(.static),.prow,.chipb,.btn2,.rb,.rest,.cta,.cta2,.np,.chk,.stp button,.repst,.cbtn,.back,.xl,.dchip,.pd-row,.gear,.seg button,.tcchip,.hpill.tn,.calgo,.wurow,.calback,.cntcaps button,.actbar .ab):active{
+  scale:.968;transform:none;transition:scale var(--mv-press-in) var(--mv-glide),transform var(--mv-press-in) var(--mv-glide)}
+/* se restauran las excepciones de V2 (:not(.mv3x) solo sube la especificidad) */
+html[data-anim=full] :is(.chk,.stp button,.rb,.np,.back,.repst,.cbtn):active:not(.mv3x){scale:.9}
+html[data-anim=full] .rb.big:active:not(.mv3x){scale:.94}
+html[data-anim=full] .grp .row:active:not(.mv3x){scale:1}
+/* casillas del calendario: hundido y vuelta con resorte (antes no tenían) */
+html[data-anim=full] .cb i{transition:scale var(--mv-press-out) var(--mv-spring)}
+html[data-anim=full] .cb:active i{scale:.88;transition-duration:var(--mv-press-in)}
+
+/* ---- 6 · SELECCIÓN, VACÍOS Y APARICIONES (una sola vez, 1 elemento) ---- */
+html[data-anim=full] .tcchip.on{animation:mv3-sel 380ms var(--mv-snap)}
+html[data-anim=full] .dchip.cur:not(.pop){animation:mv3-sel-sm 380ms var(--mv-snap)}
+html[data-anim=full] .wurow.wdone .wuok{animation:mv3-sel 460ms var(--mv-bounce)}
+@keyframes mv3-sel{0%{scale:.92}45%{scale:1.05}100%{scale:1}}
+@keyframes mv3-sel-sm{0%{scale:.985}45%{scale:1.012}100%{scale:1}}
+html[data-anim=full] .bkarea:not([hidden]),
+html[data-anim=full] .testsum:not([hidden]),
+html[data-anim=full] .tcempty{animation:mv-rise-sm var(--mv-3) var(--mv-glide) 60ms both}
+
+/* ---- 7 · ÁREAS TÁCTILES ≥ 44 px SIN CAMBIAR EL ASPECTO (todos los modos) ---- */
+.h2l{position:relative}
+.h2l::after{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+.xref{position:relative}
+.xref::after{content:'';position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
+.tcchip{position:relative}
+.tcchip::after{content:'';position:absolute;left:-3px;right:-3px;top:-6px;bottom:-6px;border-radius:99px}
+.tcard .xl{position:relative}
+.tcard .xl::after{content:'';position:absolute;left:0;right:0;top:-4px;bottom:-4px}
+/* extra detectado: botones de 36 px del RIR y del segmentado mini */
+.rirq .seg button,.seg.mini button{position:relative}
+.rirq .seg button::after,.seg.mini button::after{content:'';position:absolute;left:0;right:0;top:-4px;bottom:-4px}
+
+/* ---- 8 · RED DE SEGURIDAD: reducir movimiento ---- */
+@media (prefers-reduced-motion:reduce){
+  .aur3,.brs3{display:none!important}
+  html[data-anim=full] .lv3 .lv3-f,html[data-anim=full] .mv3-badge,
+  html[data-anim=full] .tcchip.on,html[data-anim=full] .dchip.cur,html[data-anim=full] .wurow.wdone .wuok,
+  html[data-anim=full] .bkarea,html[data-anim=full] .testsum,html[data-anim=full] .tcempty,
+  html[data-anim=full] .pg.on>:is(header,.exhead){animation:none!important}
+}
+
+/* =====================================================================
+   anim_v4b.css · Pulido v4b para «Rutina en casa» (estilo Brasa viva)
+   (pegado al final de src/anim.css)
+   No cambia textos, datos ni colores de marca. Solo sobrescribe estilos.
+   Pantallas: #perfil #exindex #registro #ajustes #reloj #test (+ #cal12 en barra inferior)
+   ===================================================================== */
+
+/* ---------- 1. Variables de ritmo vertical y jerarquía ---------- */
+:root{
+  --v-sec:28px;          /* espacio sobre cada etiqueta de sección (h2) */
+  --v-h2-bot:10px;       /* espacio entre h2 y su tarjeta */
+  --v-card:14px;         /* espacio entre tarjetas consecutivas */
+  --row-h:60px;          /* altura mínima de filas (.row, .sw, .stpl, .prow) */
+  --btn-h:52px;          /* altura de botones secundarios y segmentos */
+  --tap:44px;            /* área táctil mínima (WCAG / HIG) */
+  --navh:70px;           /* altura REAL de nav.bar (la variable --nav dice 56) */
+  --bottom-safe:calc(var(--navh) + var(--navgap,12px) + 32px + env(safe-area-inset-bottom,0px));
+  --v4b-bar-h:48px;      /* barra compacta del título colapsado */
+}
+
+/* ---------- 2. Etiquetas de sección (h2) unificadas ---------- */
+:is(#perfil,#exindex,#registro,#ajustes,#reloj,#test) h2{
+  font-size:12px!important;
+  letter-spacing:.12em!important;
+  text-transform:uppercase;
+  font-weight:700;
+  line-height:1.3;
+  margin:var(--v-sec) 4px var(--v-h2-bot)!important;
+}
+:is(#perfil,#exindex,#registro,#ajustes,#reloj,#test) header + h2,
+:is(#perfil,#exindex,#registro,#ajustes,#reloj,#test) h2:first-child{margin-top:18px!important}
+
+/* ---------- 3. Separación tarjeta-tarjeta uniforme ---------- */
+:is(#perfil,#exindex,#registro,#ajustes,#reloj,#test)
+  :is(.grp,.setlist,.tcard,.fold,.callout,.tbl){
+  margin-top:0!important;
+  margin-bottom:var(--v-card)!important;
+}
+:is(#perfil,#exindex,#registro,#ajustes,#reloj,#test) h2 + :is(.grp,.setlist,.tcard,.fold,.callout,.tbl){margin-top:0!important}
+
+/* ---------- 4. Alturas de filas y botones ---------- */
+:is(#perfil,#exindex,#registro,#ajustes,#reloj,#test) :is(.grp .row,.row,.sw,.stpl,.prow){min-height:var(--row-h)!important}
+#exindex .row.ex{min-height:56px!important}          /* lista larga: se mantiene compacta pero ≥44 */
+:is(#perfil,#exindex,#registro,#ajustes,#reloj,#test) :is(.btn2,.seg button){min-height:var(--btn-h)!important}
+#exindex .search{min-height:var(--btn-h)!important}
+
+/* Controles pequeños: el aspecto no cambia, se amplía el área táctil con un pseudo invisible */
+:is(#perfil,#exindex,#registro,#ajustes,#reloj,#test)
+  :is(.seg.mini button,.rirq .seg button,.stpl .stp button,.stp button,.np,.dchip,.cntcaps.sm,.chipb){
+  position:relative;
+}
+:is(#perfil,#exindex,#registro,#ajustes,#reloj,#test)
+  :is(.seg.mini button,.rirq .seg button,.stpl .stp button,.stp button,.np,.dchip,.cntcaps.sm,.chipb)::after{
+  content:"";position:absolute;left:50%;top:50%;
+  width:max(100%,var(--tap));height:max(100%,var(--tap));
+  transform:translate(-50%,-50%);
+  background:transparent;pointer-events:auto;
+}
+
+/* ---------- 5. La barra inferior no tapa el último contenido ---------- */
+:is(#perfil,#exindex,#registro,#ajustes,#reloj,#test,#cal12)>:last-child{margin-bottom:12px!important}
+/* body.ex mantiene su valor propio (152px) */
+
+/* ---------- 6. Título grande que se colapsa (estilo iOS) ---------- */
+/* La barra .v4b-bar la crea anim_v4b.js. aria-hidden: el h1 real sigue siendo el encabezado. */
+.v4b-bar{
+  position:fixed;left:0;right:0;top:0;z-index:40;
+  height:calc(var(--v4b-bar-h) + env(safe-area-inset-top,0px));
+  padding-top:env(safe-area-inset-top,0px);
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:none;
+  opacity:0;
+  transform:translateY(-6px);
+  background:var(--glass,rgba(42,10,5,.55));
+  -webkit-backdrop-filter:blur(var(--blur-bar,26px)) saturate(160%);
+  backdrop-filter:blur(var(--blur-bar,26px)) saturate(160%);
+  box-shadow:0 1px 0 rgba(255,243,232,0);          /* borde inferior: invisible al inicio */
+}
+.v4b-bar b{
+  font:600 15px/1.2 var(--font,Sora,sans-serif);
+  color:var(--head,#FFF8F1);
+  max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transform:translateY(8px);opacity:0;
+}
+.v4b-bar.is-on{opacity:1;transform:none;box-shadow:0 1px 0 rgba(255,243,232,.14)}
+.v4b-bar.is-on b{opacity:1;transform:none}
+/* El h1 grande se desvanece y sube un poco cuando la barra aparece */
+.pg.v4b-col>header h1,.pg.v4b-col>h1{opacity:0;transform:translateY(-8px) scale(.96);transform-origin:left bottom}
+/* Si la página tiene .topbar visible (back + pastilla), la barra deja hueco a la izquierda y la pastilla se oculta */
+.pg.v4b-col>.topbar span{opacity:0}
+
+/* Solo con animación completa hay transiciones (solo transform/opacity) */
+html[data-anim=full] .v4b-bar,
+html[data-anim=full] .v4b-bar b,
+html[data-anim=full] .pg>header h1,
+html[data-anim=full] .pg>.topbar span{
+  transition:opacity .22s var(--ease,ease),transform .32s var(--spring,cubic-bezier(.2,.9,.3,1.2));
+}
+html[data-anim=full] .v4b-bar{transition:opacity .22s ease,transform .32s ease,box-shadow .22s ease}
+/* lite / reduced: cambio instantáneo */
+html:not([data-anim=full]) .v4b-bar,
+html:not([data-anim=full]) .v4b-bar b,
+html:not([data-anim=full]) .pg>header h1{transition:none!important}
+@media (prefers-reduced-motion:reduce){
+  .v4b-bar,.v4b-bar b,.pg>header h1,.pg>.topbar span{transition:none!important}
+}
+
+/* ---------- 7. Contraste de textos pequeños sobre las manchas .aur3 ----------
+   Peor caso calculado: fondo #3A0807 + mancha naranja (.32) + ámbar (.16) ≈ #8E4616
+   (luminancia ≈ 0,10). --mute #E8D2C6 da ≈ 4,6:1 (justo) y cualquier texto con
+   opacidad < 1 cae por debajo de 4,5:1. Corrección: color pleno --text (#FFF3E8,
+   ≈ 6,3:1) + halo oscuro de la tinta de marca para separarlo de la mancha. */
+:is(#perfil,#exindex,#registro,#ajustes,#reloj,#test,#cal12)
+  :is(h2,.kick,.letter,.wk span,.dp span,.tl span,.sn,.testgrid .h,.calgrid .h,header .muted,.pg>.muted,.pg>p.muted){
+  color:var(--text,#FFF3E8)!important;
+  opacity:1!important;
+  text-shadow:0 0 1px rgba(42,10,5,.9),0 1px 8px rgba(42,10,5,.55);
+}
+/* Etiquetas de la barra inferior: opacidad .85 → color pleno en la activa y .92 en el resto */
+nav.bar a{color:rgba(255,243,232,.92)!important}
+nav.bar a.on{color:var(--head,#FFF8F1)!important}
+
+/* ====
+   MOTION V4 · MOMENTOS EMOCIONALES  (anim_v4.css)
+   Pegar al FINAL del CSS, después de MOTION V3 / anim_v4b.
+   · Solo transform/translate/scale/rotate, opacity y stroke-dashoffset.
+   · Animaciones bajo html[data-anim=full]. En lite o con reducir movimiento:
+     solo .mv4-f (fundido de 120 ms) y las piezas decorativas se ocultan.
+   · Los bucles (órbita, barrido, punto del test) solo corren en .pg.on y se
+     pausan con html.paused.
+   ==== */
+
+/* ---- 0 · TOKENS (amplían --mv-*, no se modifica ninguno) ---- */
+:root{
+  --mv-cel-ring:900ms;     /* anillo que se cierra */
+  --mv-cel-check:360ms;    /* trazo del ✓ */
+  --mv-ember-rise:1300ms;  /* brasas que suben en la tarjeta */
+  --mv-cd-pulse:600ms;     /* pulso de los últimos 3 s */
+  --mv-end-flash:460ms;    /* destello al terminar */
+  --mv-shake:340ms;        /* vibración visual */
+  --mv-orbit:7.2s;         /* brasa que orbita el anillo vacío */
+  --mv-sweep:3.6s;         /* barrido sobre la gráfica vacía */
+  --mv-fade-lite:120ms;    /* único efecto en lite / reducido */
+}
+
+/* ---- tope de partículas mientras dura un momento (lo pone anim_v4.js) ----
+   Las chispas de V2.5 (8) y la ráfaga de la app se recortan para no pasar
+   de 6 elementos animándose a la vez. */
+html[data-mv4-cap="2"] .mv-sparks i:nth-child(n+3),
+html[data-mv4-cap="2"] .burst i:nth-child(n+3),
+html[data-mv4-cap="3"] .mv-sparks i:nth-child(n+4),
+html[data-mv4-cap="3"] .burst i:nth-child(n+4){display:none}
+
+/* ====
+   1 · SESIÓN COMPLETADA (.donecard)
+   Anillo temporal (decorativo, aria-hidden) arriba a la derecha + 3 brasas
+   que suben por detrás del contenido. Se retiran solos a los 2,6 s.
+   ==== */
+.mv4-ring{position:absolute;z-index:2;top:12px;right:12px;width:38px;height:38px;pointer-events:none;opacity:0}
+.mv4-ring svg{display:block;width:100%;height:100%;overflow:visible}
+.mv4-ring .t{fill:none;stroke:rgba(255,235,215,.16);stroke-width:4}
+.mv4-ring .p{fill:none;stroke:url(#mv4rg);stroke-width:4;stroke-linecap:round;
+  stroke-dasharray:var(--mv4-c);stroke-dashoffset:var(--mv4-to)}
+.mv4-ring .k{fill:none;stroke:#FFD66A;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:22;stroke-dashoffset:0}
+html[data-anim=full] .mv4-ring{animation:mv4-ring-life 2400ms var(--mv-glide) 380ms both}
+html[data-anim=full] .mv4-ring .p{animation:mv4-close var(--mv-cel-ring) var(--mv-settle) 420ms both}
+html[data-anim=full] .mv4-ring .k{animation:mv4-draw22 var(--mv-cel-check) var(--mv-glide) 1100ms both}
+@keyframes mv4-ring-life{0%{opacity:0;scale:.6}14%{opacity:1;scale:1}82%{opacity:1;scale:1}100%{opacity:0;scale:.92}}
+@keyframes mv4-close{from{stroke-dashoffset:var(--mv4-c)}to{stroke-dashoffset:var(--mv4-to)}}
+@keyframes mv4-draw22{from{stroke-dashoffset:22}to{stroke-dashoffset:0}}
+
+/* brasas: z-index 0 y primer hijo → el texto (position:relative) queda encima */
+.mv4-embers{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.mv4-embers i{position:absolute;left:var(--x);bottom:-8px;width:8px;height:8px;margin-left:-4px;border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#FFF1C2 0 18%,rgba(255,170,60,.95) 34%,rgba(255,120,30,0) 70%)}
+html[data-anim=full] .mv4-embers i{animation:mv4-ember var(--mv-ember-rise) var(--mv-glide) calc(1000ms + var(--d,0ms)) both}
+@keyframes mv4-ember{
+  0%{opacity:0;transform:translate(0,0) scale(.6)}
+  18%{opacity:.95}
+  100%{opacity:0;transform:translate(var(--dx,0px),-150px) scale(.35)}}
+
+/* ====
+   2 · RACHA: el chip «Racha N» se enciende al sumar día
+   El halo usa máscara: solo se ve FUERA del chip, nunca bajo el texto (AA intacto).
+   ==== */
+html[data-anim=full] .chip.g::before{content:'';position:absolute;inset:-10px;padding:10px;border-radius:inherit;
+  pointer-events:none;z-index:-1;opacity:0;
+  background:radial-gradient(closest-side,rgba(255,196,64,.75),rgba(255,120,30,.3) 70%,transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+html[data-anim=full] .chip.g.mv4-lit{animation:mv4-chip 640ms var(--mv-bounce)}
+html[data-anim=full] .chip.g.mv4-lit::before{animation:mv4-flare 900ms var(--mv-glide)}
+@keyframes mv4-chip{0%{scale:.86}35%{scale:1.12}70%{scale:.98}100%{scale:1}}
+@keyframes mv4-flare{0%{opacity:0;scale:.7}30%{opacity:1;scale:1.04}100%{opacity:0;scale:1.22}}
+
+/* insignia de la barra (.mv3-badge): bote cuando su número sube.
+   b1/b2 se alternan para reiniciar sin reflow y la clase se queda puesta
+   (si se quitara, volvería a dispararse el pop p1/p2 de V3). */
+html[data-anim=full] .mv3-badge.mv4-b1{animation:mv4-bump1 520ms var(--mv-bounce)}
+html[data-anim=full] .mv3-badge.mv4-b2{animation:mv4-bump2 520ms var(--mv-bounce)}
+@keyframes mv4-bump1{0%{scale:1}30%{scale:1.38}100%{scale:1}}
+@keyframes mv4-bump2{0%{scale:1}30%{scale:1.38}100%{scale:1}}
+
+/* ====
+   3 · TEMPORIZADOR
+   .mv4-cdr = aro que late en los últimos 3 s; .mv4-fl = destello al terminar
+   (centro transparente: nunca aclara la zona de las cifras).
+   La vibración visual va en .ctr (translate), así no choca con el scale de
+   .clock.mv-finish de V2.5.
+   ==== */
+.mv4-cdr,.mv4-fl{position:absolute;inset:9%;border-radius:50%;pointer-events:none;opacity:0}
+.mv4-cdr{border:2px solid rgba(255,214,106,.75)}
+.mv4-fl{background:radial-gradient(closest-side,transparent 0 66%,rgba(255,226,160,.6) 80%,rgba(255,150,50,0) 100%)}
+html[data-anim=full] .mv4-cdr.mv4-on{animation:mv4-cd var(--mv-cd-pulse) var(--mv-glide)}
+html[data-anim=full] .mv4-fl.mv4-on{animation:mv4-flash var(--mv-end-flash) var(--mv-glide)}
+html[data-anim=full] .ctr.mv4-shake{animation:mv4-shake var(--mv-shake) var(--mv-glide)}
+@keyframes mv4-cd{0%{opacity:.85;scale:1}100%{opacity:0;scale:1.14}}
+@keyframes mv4-flash{0%{opacity:0;scale:.92}25%{opacity:1}100%{opacity:0;scale:1.12}}
+@keyframes mv4-shake{0%,100%{translate:0 0}20%{translate:-3px 0}40%{translate:3px 0}60%{translate:-2px 0}80%{translate:1px 0}}
+/* cápsula flotante (si el reloj no está en pantalla): late y bota la cifra */
+html[data-anim=full] .tpill .tt.mv4-tick{animation:mv-tick 320ms var(--mv-glide)}
+html[data-anim=full] .tpill .tt.mv4-tpop{animation:mv4-tpop 520ms var(--mv-bounce)}
+@keyframes mv4-tpop{0%{scale:1}30%{scale:1.18}100%{scale:1}}
+
+/* ====
+   4 · SERIE HECHA: ✓ con trazo junto al chip recién marcado
+   Capa fija temporal; SOLO se anima el path (trazo + salida), así cuenta
+   como 1 elemento. Se apaga el glint del chip para respetar el tope de 6.
+   ==== */
+.mv4-ck{position:fixed;z-index:45;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;pointer-events:none}
+.mv4-ck svg{display:block;width:100%;height:100%;overflow:visible}
+.mv4-ck path{fill:none;stroke:#FFD66A;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:18;stroke-dashoffset:18;opacity:0}
+html[data-anim=full] .mv4-ck path{animation:mv4-ckpath 820ms var(--mv-glide) 40ms both}
+@keyframes mv4-ckpath{0%{stroke-dashoffset:18;opacity:1}45%{stroke-dashoffset:0;opacity:1}80%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+html[data-anim=full] .dchip.pop.mv4-ckon::after{animation:none;opacity:0}
+
+/* ====
+   5 · ESTADOS VACÍOS CON VIDA
+   ==== */
+/* Progreso 0 %: una brasa recorre la pista del anillo */
+.mv4-orb{position:absolute;inset:0;pointer-events:none;border-radius:50%}
+.mv4-orb::before{content:'';position:absolute;left:50%;top:var(--mv4-orb-top,10%);width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;
+  background:radial-gradient(circle,#FFF1C2 0 22%,rgba(255,170,60,.9) 40%,rgba(255,120,30,0) 72%)}
+html[data-anim=full] .pg.on .mv4-orb{animation:mv4-orbit var(--mv-orbit) linear infinite}
+@keyframes mv4-orbit{to{rotate:360deg}}
+/* textos del anillo vacío: entran una vez */
+html[data-anim=full] .ringc.mv4-zero .mv4-in{animation:mv-rise-sm var(--mv-3) var(--mv-glide) calc(var(--i,0) * var(--mv-stagger) + 120ms) both}
+/* gráfica sin datos: un barrido de luz muy suave */
+html[data-anim=full] #dash .wk.mv4-wkempty{overflow:hidden}
+#dash .wk.mv4-wkempty::before{content:'';position:absolute;top:0;bottom:0;left:0;width:40%;pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,transparent,rgba(255,235,215,.14) 50%,transparent)}
+html[data-anim=full] .pg.on #dash .wk.mv4-wkempty::before{animation:mv4-sweep var(--mv-sweep) var(--mv-glide) 600ms infinite}
+@keyframes mv4-sweep{0%{opacity:0;transform:translateX(-110%)}12%{opacity:1}45%{opacity:0;transform:translateX(260%)}100%{opacity:0;transform:translateX(260%)}}
+/* test sin datos: punto de brasa que respira junto al texto (fuera del texto) */
+.tcempty{position:relative}
+html[data-anim=full] .pg.on .tcempty::before{content:'';position:absolute;left:-9px;top:.55em;width:5px;height:5px;border-radius:50%;
+  background:#FFD66A;animation:mv4-breathe 2.8s ease-in-out infinite}
+@keyframes mv4-breathe{0%,100%{opacity:.25;scale:.8}50%{opacity:.9;scale:1.15}}
+/* buscador sin resultados: la cápsula «niega» una vez y el aviso (si existe) sube */
+html[data-anim=full] #exindex .search.mv4-nudge{animation:mv4-shake var(--mv-shake) var(--mv-glide)}
+html[data-anim=full] .mv4-msg{animation:mv-rise-sm var(--mv-3) var(--mv-glide) both}
+
+/* pausa de bucles con la pestaña oculta */
+html.paused .mv4-orb,html.paused #dash .wk.mv4-wkempty::before,html.paused .tcempty::before{animation-play-state:paused}
+
+/* ====
+   6 · LITE Y REDUCIR MOVIMIENTO: solo fundido ≤150 ms
+   ==== */
+@keyframes mv4-fade{from{opacity:0}to{opacity:1}}
+html:not([data-anim=full]) .mv4-f{animation:mv4-fade var(--mv-fade-lite) linear both}
+html:not([data-anim=full]) :is(.mv4-ring,.mv4-embers,.mv4-ck,.mv4-orb,.mv4-cdr,.mv4-fl){display:none}
+@media (prefers-reduced-motion:reduce){
+  .mv4-f{animation:mv4-fade var(--mv-fade-lite) linear both!important}
+  .mv4-ring,.mv4-embers,.mv4-ck,.mv4-orb,.mv4-cdr,.mv4-fl{display:none!important}
+  html[data-anim=full] .chip.g.mv4-lit,
+  html[data-anim=full] .chip.g.mv4-lit::before,
+  html[data-anim=full] .mv3-badge.mv4-b1,
+  html[data-anim=full] .mv3-badge.mv4-b2,
+  html[data-anim=full] .ctr.mv4-shake,
+  html[data-anim=full] .tpill .tt.mv4-tick,
+  html[data-anim=full] .tpill .tt.mv4-tpop,
+  html[data-anim=full] .ringc.mv4-zero .mv4-in,
+  html[data-anim=full] .pg.on #dash .wk.mv4-wkempty::before,
+  html[data-anim=full] .pg.on .tcempty::before,
+  html[data-anim=full] #exindex .search.mv4-nudge,
+  html[data-anim=full] .mv4-msg{animation:none!important}
+}
+
+/* ====
+   CHAPAS V5 · sistema de componentes «Brasa viva»
+   Pegar al FINAL del CSS. Truco de especificidad: :not(#v5#v5#v5) suma 3 ids
+   sin cambiar qué elementos coinciden, así gana a #d1…, #perfil #weekbox… sin !important.
+   Sin backdrop-filter. Animaciones solo bajo html[data-anim=full] (transform/opacity).
+   ==== */
+:root{
+  --v5-core:radial-gradient(circle at 50% 26%,#6A1F0E 0,#3A0D06 50%,#220704 100%);
+  --v5-hi:linear-gradient(180deg,rgba(255,240,220,.26),rgba(255,240,220,0) 46%);
+  --v5-flame:linear-gradient(160deg,#FFD23F,#FF8A1F 55%,#FF3B2F);
+  --v5-ck:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
+/* ---- 1 · CHAPA NUMÉRICA (reemplaza esfera dorada y versión translúcida) ---- */
+.num:not(#v5#v5#v5),.steps li:not(#v5#v5#v5)::before{
+  --v5-sz:34px;flex:none;display:grid;place-items:center;
+  width:var(--v5-sz);height:var(--v5-sz);border-radius:38%;border:1.5px solid transparent;
+  background:var(--v5-hi) padding-box,var(--v5-core) padding-box,
+    conic-gradient(from 210deg,#FF3B2F,color-mix(in srgb,var(--c) 75%,#FF8A1F),#FFD23F,color-mix(in srgb,var(--c) 75%,#FF8A1F),#FF3B2F) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,240,220,.2),inset 0 -3px 6px rgba(0,0,0,.38),0 6px 14px -8px color-mix(in srgb,var(--c) 70%,transparent);
+  color:#FFF3E8;font:700 12px/1 var(--fd);letter-spacing:-.02em;font-style:normal;
+  font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(0,0,0,.35);
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+@supports not (color:color-mix(in srgb,red 50%,blue)){
+  .num:not(#v5#v5#v5),.steps li:not(#v5#v5#v5)::before{
+    background:var(--v5-hi) padding-box,var(--v5-core) padding-box,conic-gradient(from 210deg,#FF3B2F,var(--c),#FFD23F,var(--c),#FF3B2F) border-box;
+    box-shadow:inset 0 1px 0 rgba(255,240,220,.2),inset 0 -3px 6px rgba(0,0,0,.38)}}
+/* pasos «Cómo hacerlo»: 28 px */
+.steps li:not(#v5#v5#v5)::before{--v5-sz:28px;font-size:11.5px;position:absolute;left:0;top:-2px;margin:0}
+/* días Lun–Dom: 40 px con 11 px (data-v5d lo pone chapas_v5.js; #weekbox va sin JS) */
+.num[data-v5d]:not(#v5#v5#v5),#weekbox .num:not(#v5#v5#v5){--v5-sz:40px;font-size:11px;letter-spacing:0;text-transform:none}
+/* chapa de nivel del Plan: misma pieza, conserva la etiqueta NIV */
+#perfil h2+.grp .row:nth-child(-n+3) .num:not(#v5#v5#v5){--v5-sz:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px}
+#perfil h2+.grp .row:nth-child(-n+3) .num::before{font-size:8px;letter-spacing:.08em;color:#FFD66A}
+
+/* estado hecho: relleno de llama + palomita con máscara */
+.row.done .num:not(#v5#v5#v5){position:relative;color:transparent;text-shadow:none;
+  background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.5),transparent 55%) padding-box,var(--v5-flame) padding-box,
+    linear-gradient(160deg,#FFF1C2,#FFB43A) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 6px rgba(150,20,0,.25),0 8px 18px -8px rgba(255,100,30,.85)}
+.row.done .num:not(#v5#v5#v5)::before{opacity:0}
+.row.done .num:not(#v5#v5#v5)::after{content:'';position:absolute;inset:0;left:0;top:0;width:auto;height:auto;
+  border:0;border-radius:inherit;transform:none;background:#2A0A05;
+  -webkit-mask:var(--v5-ck) center/58% no-repeat;mask:var(--v5-ck) center/58% no-repeat}
+
+/* ---- 2 · VIÑETAS: chispa de 4 puntas ---- */
+ul:not(.steps)>li:not(#v5#v5#v5)::before{content:'';position:absolute;left:2px;top:calc(.72em - 5px);
+  width:10px;height:10px;border-radius:0;box-shadow:none;
+  background:linear-gradient(135deg,#FFE27A,#FF8A1F 55%,#FF3B2F);
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+ul:not(.steps)>li:not(#v5#v5#v5)::after{content:'';position:absolute;left:-1px;top:calc(.72em - 8px);
+  width:16px;height:16px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,170,60,.42),rgba(255,120,30,0) 66%)}
+
+/* ---- 3 · CALLOUTS: borde degradado fino, chip de cristal, sin barra ---- */
+.callout:not(#v5#v5#v5){position:relative;border:0;border-radius:22px;padding:14px 16px 6px;margin:0 0 14px;
+  background:var(--press),linear-gradient(135deg,color-mix(in srgb,var(--c) 12%,transparent),transparent 60%),
+    linear-gradient(135deg,rgba(58,8,7,.58),rgba(58,8,7,.28)),linear-gradient(135deg,rgba(255,235,215,.12),rgba(255,235,215,.04));
+  box-shadow:inset 0 1px 0 rgba(255,245,230,.14),0 16px 30px -24px rgba(20,0,0,.9);
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+.callout:not(#v5#v5#v5)::before{display:none}
+.callout:not(#v5#v5#v5)::after{display:block;content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,226,160,.6),color-mix(in srgb,var(--c) 38%,transparent) 32%,rgba(255,225,190,.08) 64%,rgba(255,90,50,.4));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.callout .ct:not(#v5#v5#v5){display:flex;align-items:center;gap:10px;margin-bottom:8px;font-weight:700;
+  color:color-mix(in srgb,var(--c) 40%,#FFF3E8)}
+.callout .ci:not(#v5#v5#v5){flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:10px;
+  border:1px solid rgba(255,225,190,.32);
+  background:linear-gradient(160deg,rgba(255,245,230,.22),rgba(255,235,215,.05)),rgba(58,8,7,.6);
+  box-shadow:inset 0 1px 0 rgba(255,245,230,.4),0 6px 14px -8px rgba(0,0,0,.8),0 0 14px -4px color-mix(in srgb,var(--c) 60%,transparent);
+  color:#FFE3B8;font:700 13px/1 var(--fd);font-style:normal}
+/* variante ámbar (avisos «!»): data-v5=warn lo pone chapas_v5.js */
+.callout[data-v5=warn]:not(#v5#v5#v5){background:var(--press),linear-gradient(135deg,rgba(255,194,74,.18),rgba(255,194,74,.03) 62%),
+    linear-gradient(135deg,rgba(58,8,7,.58),rgba(58,8,7,.28))}
+.callout[data-v5=warn]:not(#v5#v5#v5)::after{background:linear-gradient(135deg,rgba(255,226,140,.75),rgba(255,194,74,.3) 40%,rgba(255,194,74,.08) 70%,rgba(255,160,60,.45))}
+.callout[data-v5=warn] .ct:not(#v5#v5#v5){color:#FFE08A}
+.callout[data-v5=warn] .ci:not(#v5#v5#v5){color:#FFD66A;border-color:rgba(255,214,106,.55);
+  box-shadow:inset 0 1px 0 rgba(255,245,230,.4),0 0 16px -4px rgba(255,194,74,.7)}
+.callout p{position:relative}
+
+/* ---- 4 · FILAS .row en .grp: jerarquía, pastilla y chevron redondo ---- */
+.grp .row .tx b:not(#v5#v5#v5){font-weight:650;color:#FFF8F1;letter-spacing:-.012em}
+.grp .row .tx .s:not(#v5#v5#v5){color:#EBD6CA;opacity:1}
+.grp .row .r:not(#v5#v5#v5){flex:none;max-width:none;white-space:nowrap;padding:4px 10px;border-radius:99px;
+  background:rgba(42,8,5,.62);border:1px solid rgba(255,214,106,.36);box-shadow:inset 0 1px 0 rgba(255,245,230,.14);
+  color:#FFD66A;font:700 12px/1.2 var(--font);font-variant-numeric:tabular-nums;letter-spacing:.005em}
+.grp :is(.row,.btn) .chev:not(#v5#v5#v5){position:relative;flex:none;width:26px;height:26px;margin:0;border:0;border-radius:50%;
+  transform:none;opacity:1;background:rgba(255,235,215,.1);box-shadow:inset 0 0 0 1px rgba(255,225,190,.24),inset 0 1px 0 rgba(255,245,230,.2)}
+.grp :is(.row,.btn) .chev:not(#v5#v5#v5)::before{content:'';position:absolute;left:50%;top:50%;width:7px;height:7px;
+  border-right:2px solid #FFE3CC;border-top:2px solid #FFE3CC;border-radius:1px;transform:translate(-68%,-50%) rotate(45deg)}
+/* fila de HOY (Plan y Plan 4 días) */
+.grp .row.today:not(#v5#v5#v5){background:var(--press),linear-gradient(90deg,rgba(255,138,31,.26),rgba(255,138,31,.06) 55%,transparent),
+    linear-gradient(135deg,rgba(58,8,7,.40),rgba(58,8,7,.16))}
+.grp .row.today::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.7;
+  background:radial-gradient(90px 52px at 34px 50%,rgba(255,170,60,.24),transparent 72%)}
+.row.today .num:not(#v5#v5#v5){border-width:2px;
+  box-shadow:0 0 0 3px rgba(255,214,106,.2),0 0 18px -2px rgba(255,150,40,.7),inset 0 -3px 6px rgba(0,0,0,.38)}
+
+/* ---- 5 · Hoy: palomita de serie y estados ---- */
+.chk:not(#v5#v5#v5){border:1.5px solid transparent;
+  background:var(--press) padding-box,var(--v5-hi) padding-box,var(--v5-core) padding-box,
+    conic-gradient(from 210deg,rgba(255,59,47,.6),rgba(255,138,31,.6),rgba(255,210,63,.6),rgba(255,59,47,.6)) border-box;
+  box-shadow:inset 0 -3px 6px rgba(0,0,0,.38),0 6px 14px -10px rgba(0,0,0,.8)}
+.chk[aria-pressed=true]:not(#v5#v5#v5){background:var(--press) padding-box,radial-gradient(circle at 30% 20%,rgba(255,255,255,.5),transparent 56%) padding-box,
+    var(--v5-flame) padding-box,linear-gradient(160deg,#FFF1C2,#FFB43A) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 18px -6px rgba(255,100,30,.8)}
+.chk[aria-pressed=true]:not(#v5#v5#v5) svg{stroke:#2A0A05}
+.exlog .allok b:not(#v5#v5#v5){border-radius:38%;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.5),transparent 56%),var(--v5-flame);
+  color:#2A0A05;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 18px -8px rgba(255,100,30,.85)}
+
+/* ---- MOVIMIENTO (solo full; transform/opacity) ---- */
+html[data-anim=full] .pg.on .grp .row.done:not(#weekbox .row) .num::after{animation:v5-ck .42s var(--a-snap,ease-out) both}
+html[data-anim=full] .pg.on .grp .row.today::after{animation:v5-breathe 3.2s ease-in-out infinite alternate}
+@keyframes v5-ck{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes v5-breathe{from{opacity:.45}to{opacity:1}}
+html.paused .grp .row.today::after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+  .grp .row.done .num::after,.grp .row.today::after{animation:none!important}}
+
+/* ---- respaldos ---- */
+@media (prefers-reduced-transparency:reduce){
+  .callout:not(#v5#v5#v5){background:rgba(58,8,7,.97)}
+  .grp .row .r:not(#v5#v5#v5){background:rgba(42,8,5,.97)}}
+
+/* ==== TABLAS v5 · tarjetas, tabla ancha, líneas de tiempo, peldaños, scrim y plegables ==== */
+
+/* ---- 1) Tablas de ≤3 columnas → tarjetas por fila (≤600px) ---- */
+@media (max-width:600px){
+.tbl.tc{position:relative;overflow:visible;background:none;box-shadow:none;border-radius:0;margin:0 0 14px}
+.tbl.tc table,.tbl.tc tbody{display:block;width:100%}
+.tbl.tc colgroup{display:none}
+.tbl.tc thead{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.tbl.tc tbody{display:grid;gap:8px}
+.tbl.tc tbody tr,.tbl.tc tbody tr:nth-child(odd){display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:12px;border-radius:var(--r-md);
+background:linear-gradient(135deg,var(--tint),transparent 60%),linear-gradient(160deg,rgba(255,235,215,.11),rgba(255,235,215,.035));
+box-shadow:inset 0 1px 0 rgba(255,245,230,.22),inset 0 0 0 1px rgba(255,225,190,.08),0 8px 22px -12px rgba(0,0,0,.55)}
+.tbl.tc th,.tbl.tc td{padding:0;text-align:left!important;font-size:14.5px;line-height:1.38;overflow-wrap:anywhere}
+.tbl.tc tbody td{color:var(--text)}
+/* chapa izquierda (semana / minuto) */
+.tbl.tc tbody th{grid-column:1;display:grid;place-items:center;min-width:42px;min-height:42px;max-width:34vw;padding:5px 10px;border-radius:14px;
+text-align:center!important;font:700 13px/1.15 var(--fd);letter-spacing:-.02em;color:var(--tinta);
+background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.7),rgba(255,255,255,0) 52%),color-mix(in srgb,var(--c) 82%,transparent);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 5px rgba(0,0,0,.18),0 6px 14px -4px var(--glow)}
+#p12 .tbl.tc tbody th{width:42px;height:42px;padding:0;border-radius:50%;font-size:16px}
+.tbl.tc2 tbody td{grid-column:2/-1}
+/* pastilla derecha con etiqueta (RIR / RPE) */
+.tbl.tc3 tbody td:last-child{grid-column:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:58px;padding:6px 10px 7px;border-radius:14px;
+text-align:center!important;white-space:nowrap;font:700 16px/1.1 var(--fd);letter-spacing:-.02em;color:var(--head);
+background:linear-gradient(160deg,rgba(255,235,215,.2),rgba(255,235,215,.07));box-shadow:inset 0 1px 0 rgba(255,245,230,.35),inset 0 0 0 1px rgba(255,225,190,.16)}
+.tbl.tc3 tbody td:last-child::before{content:attr(data-lab);font:650 10.5px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+/* #p12: etiquetas decorativas de ciclo */
+#p12 .tbl.tc tbody{counter-reset:ciclo}
+#p12 .tbl.tc tbody tr:nth-child(4n+1)::before{counter-increment:ciclo;content:"Ciclo " counter(ciclo);content:"Ciclo " counter(ciclo) / "";
+grid-column:1/-1;justify-self:start;padding:3px 11px;border-radius:99px;font:700 11px/1.4 var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);
+background:rgba(255,235,215,.1);box-shadow:inset 0 0 0 1px rgba(255,225,190,.2)}
+#p12 .tbl.tc tbody tr:nth-child(4n+1):not(:first-child){margin-top:12px}
+}
+@supports not (color:color-mix(in srgb,red 50%,blue)){@media (max-width:600px){.tbl.tc tbody th{background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.7),rgba(255,255,255,0) 52%),var(--c)}}}
+
+/* ---- 2) Tablas de >3 columnas: scroll horizontal, 1.ª columna fija, zebra ---- */
+.tbl.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;border-radius:var(--r-md);scrollbar-width:thin;scrollbar-color:rgba(255,225,190,.3) transparent}
+.tbl.tw:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.tbl.tw table{min-width:max(100%,calc(var(--cols,4) * 96px))}
+.tbl.tw tbody tr:nth-child(odd){background:none}
+.tbl.tw tbody tr:nth-child(even)>*{background:rgba(255,235,215,.045)}
+.tbl.tw th,.tbl.tw td{padding:10px 10px;border-bottom:1px solid rgba(255,225,190,.06)}
+.tbl.tw tbody tr:last-child>*{border-bottom:0}
+.tbl.tw tr>:first-child{position:sticky;left:0;z-index:1;background:rgba(52,9,6,.96);box-shadow:6px 0 12px -8px rgba(0,0,0,.7),inset -1px 0 0 rgba(255,225,190,.1)}
+.tbl.tw tbody tr:nth-child(even)>:first-child{background:linear-gradient(rgba(255,235,215,.045),rgba(255,235,215,.045)),rgba(52,9,6,.96)}
+.tbl.tw thead th{position:relative;background:linear-gradient(var(--tint),var(--tint)),rgba(255,235,215,.04);white-space:nowrap}
+.tbl.tw thead th:first-child{z-index:2;background:linear-gradient(var(--tint),var(--tint)),rgba(52,9,6,.98)}
+
+/* ---- 3) Pasos como línea de tiempo vertical ---- */
+.steps li{position:relative}
+.steps li:not(:last-child)::after{content:'';position:absolute;left:12.5px;top:31px;bottom:-9px;width:2px;border-radius:2px;pointer-events:none;
+background:linear-gradient(180deg,color-mix(in srgb,var(--c) 85%,#fff),color-mix(in srgb,var(--c) 18%,transparent))}
+/* tarjetas .step seguidas (Cómo leer A–E, Movilidad…): línea que une las chapas */
+.step:has(+ .step)::after{content:'';position:absolute;left:38px;top:46px;bottom:-11px;width:2px;border-radius:2px;pointer-events:none;
+background:linear-gradient(180deg,color-mix(in srgb,var(--c) 85%,#fff),color-mix(in srgb,var(--c) 30%,transparent))}
+.step+.step::before{display:block!important;left:38px;top:0;bottom:auto;width:2px;height:15px;border-radius:0 0 2px 2px;box-shadow:none;
+background:color-mix(in srgb,var(--c) 30%,transparent)}
+.step .num{position:relative;z-index:1}
+@supports not (color:color-mix(in srgb,red 50%,blue)){.steps li:not(:last-child)::after,.step:has(+ .step)::after,.step+.step::before{background:var(--c);opacity:.5}}
+
+/* ---- 4) #barra · Los peldaños como escalera de progreso ---- */
+#barra .grp>.row:nth-child(1){--i:0;--p:.1667}
+#barra .grp>.row:nth-child(2){--i:1;--p:.3333}
+#barra .grp>.row:nth-child(3){--i:2;--p:.5}
+#barra .grp>.row:nth-child(4){--i:3;--p:.6667}
+#barra .grp>.row:nth-child(5){--i:4;--p:.8333}
+#barra .grp>.row:nth-child(6){--i:5;--p:1}
+#barra .grp>.row:nth-child(7){--i:5;--p:1}
+#barra .grp>.row{padding-left:calc(16px + var(--i,0) * 6px)}
+#barra .grp>.row+.row::before{left:calc(70px + var(--i,0) * 6px)}
+/* peldaño: barra lateral que sube con n/6 */
+#barra .grp>.row::after{content:'';position:absolute;left:0;bottom:0;width:4px;height:calc(var(--p,0) * 100%);border-radius:0 3px 0 0;pointer-events:none;
+background:linear-gradient(0deg,#FF3B2F,#FF8A1F 55%,#FFD23F);box-shadow:0 0 10px rgba(255,138,31,.45)}
+/* anillo de la chapa lleno según el peldaño */
+#barra .grp>.row .num{position:relative;margin:4px}
+#barra .grp>.row .num::before{content:'';position:absolute;inset:-5px;border-radius:50%;pointer-events:none;
+background:conic-gradient(#FFD23F,#FF8A1F calc(var(--p,0) * 1turn),rgba(255,235,215,.16) 0);
+-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px))}
+#barra .grp>.row:nth-child(7) .num::before{opacity:.45}
+#barra .grp>.row:nth-child(7)::after{opacity:.35}
+
+/* ---- 5) Barra superior: scrim bajo la flecha y el título ---- */
+.topbar::before{content:'';position:absolute;left:50%;width:100vw;transform:translateX(-50%);
+top:calc(-8px - env(safe-area-inset-top,0px));height:calc(100% + 34px + env(safe-area-inset-top,0px));z-index:-1;pointer-events:none;
+background:linear-gradient(180deg,rgba(42,6,5,.9) 0%,rgba(42,6,5,.72) 48%,rgba(42,6,5,0) 100%);
+-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+-webkit-mask:linear-gradient(180deg,#000 55%,transparent);mask:linear-gradient(180deg,#000 55%,transparent)}
+@media (prefers-reduced-transparency:reduce){.topbar::before{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,rgba(42,6,5,.98) 60%,rgba(42,6,5,0))}}
+
+/* ---- 6) Plegables de la tarjeta de ejercicio: icono en chip de cristal + chevron redondo ---- */
+.pg.ex .fold>summary{position:relative;padding-left:62px;gap:10px;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFEBD7' stop-opacity='.28'/%3E%3Cstop offset='1' stop-color='%23FFEBD7' stop-opacity='.06'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='.5' y='.5' width='33' height='33' rx='11' fill='url(%23g)' stroke='%23FFF0E1' stroke-opacity='.32'/%3E%3C/svg%3E") 16px 50%/34px 34px no-repeat}
+.pg.ex .fold>summary::before{content:'';position:absolute;left:24px;top:50%;width:18px;height:18px;margin-top:-9px;pointer-events:none;background:var(--ico,var(--ink));
+-webkit-mask:var(--m) center/18px no-repeat;mask:var(--m) center/18px no-repeat}
+.pg.ex .fold{--ico:#FFE0BE;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'/%3E%3C/svg%3E")}
+.pg.ex .fold:has(.steps){--ico:#FFB36B;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7l2 2 3.5-3.5M3 16l2 2 3.5-3.5M12 8h9M12 17h9'/%3E%3C/svg%3E")}
+.pg.ex .fold:has(.feel){--ico:#FFD66A;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12h4l2.5-6 4.5 12 2.5-6h5.5'/%3E%3C/svg%3E")}
+.pg.ex .fold.ne{--ico:#FF9A8C;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M6 6l12 12'/%3E%3C/svg%3E")}
+.pg.ex .fold:has(.vars){--ico:#FFAE5C;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M3 7h10M19 7h2M3 17h4M13 17h8'/%3E%3Ccircle cx='16' cy='7' r='2.5'/%3E%3Ccircle cx='10' cy='17' r='2.5'/%3E%3C/svg%3E")}
+.pg.ex .fold>summary::after{flex:none;width:30px;height:30px;margin-left:auto;border:0;border-radius:50%;opacity:1;transform:none;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFE6CC' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") center/15px no-repeat,linear-gradient(160deg,rgba(255,235,215,.22),rgba(255,235,215,.06));
+box-shadow:inset 0 1px 0 rgba(255,245,230,.42),inset 0 0 0 1px rgba(255,225,190,.16),0 4px 10px -4px rgba(0,0,0,.5)}
+.pg.ex .fold[open]>summary::after{transform:rotate(180deg)}
+.pg.ex .fold.ne>summary::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFC2B8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") center/15px no-repeat,linear-gradient(160deg,rgba(240,82,82,.28),rgba(240,82,82,.08))}
+@media (prefers-reduced-motion:reduce){.pg.ex .fold>summary::after{transition:none}}
+
+/* ---- AJUSTES tras revisión (chapa unificada, pastillas largas, línea en #mov, escalera más estrecha, tabla ancha, scrim sin blur) ---- */
+@media (max-width:600px){
+.tbl.tc tbody th:not(#v5#v5#v5){border:1.5px solid transparent;border-radius:38%;color:#FFF3E8;text-shadow:0 1px 0 rgba(0,0,0,.35);
+background:var(--v5-hi) padding-box,var(--v5-core) padding-box,conic-gradient(from 210deg,#FF3B2F,color-mix(in srgb,var(--c) 75%,#FF8A1F),#FFD23F,color-mix(in srgb,var(--c) 75%,#FF8A1F),#FF3B2F) border-box;
+box-shadow:inset 0 1px 0 rgba(255,240,220,.2),inset 0 -3px 6px rgba(0,0,0,.38),0 6px 14px -8px color-mix(in srgb,var(--c) 70%,transparent)}
+}
+.grp .row .r:not(#v5#v5#v5){max-width:44%;white-space:normal;text-align:center;line-height:1.25}
+#mov .step:has(+ .step)::after{left:33px}
+#mov .step+.step::before{left:33px}
+#barra .grp>.row{padding-left:calc(16px + var(--i,0) * 4px)}
+#barra .grp>.row+.row::before{left:calc(70px + var(--i,0) * 4px)}
+.tbl.tw table{min-width:max(100%,calc(var(--cols,4) * 78px))}
+.tbl.tw tr>:first-child{background:rgba(52,9,6,.9)}
+.topbar::before{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,rgba(42,6,5,.98) 0%,rgba(42,6,5,.96) 62%,rgba(42,6,5,0) 100%)}
+
+/* ====
+   MV5 · HOY (botón inteligente + progreso), PRÓXIMOS DÍAS, PASTILLA DE SERIE
+   Sin backdrop-filter. Movimiento solo bajo html[data-anim=full] (transform/opacity).
+   ==== */
+
+/* ---- 1 · Progreso de la sesión en la tarjeta de Hoy ---- */
+.mv5-ses{position:relative;margin:12px 0 0}
+.mv5-next{margin:0 2px 10px;text-align:center;font:600 13.5px/1.35 var(--font);color:#FFF3E8}
+.mv5-next b{color:#FFD66A;font-weight:700}
+.mv5-bar{display:flex;gap:4px;height:8px}
+.mv5-seg{flex:1 1 0;min-width:6px;height:100%;border-radius:99px;overflow:hidden;
+  background:rgba(255,235,215,.14);box-shadow:inset 0 0 0 1px rgba(255,225,190,.18)}
+.mv5-seg i{display:block;height:100%;border-radius:inherit;background:var(--v5-flame);transform-origin:0 50%}
+.mv5-cap{margin-top:7px;text-align:center;font:600 12.5px/1.2 var(--font);color:#FFF3E8;font-variant-numeric:tabular-nums}
+html[data-anim=full] .mv5-ses:not(.mv5-still) .mv5-seg i{
+  animation:mv5-fill 520ms var(--mv-glide,cubic-bezier(.2,.8,.2,1)) calc(var(--k,0) * 40ms) backwards}
+@keyframes mv5-fill{from{transform:scaleX(0)}}
+@keyframes mv5-fade{from{opacity:0}to{opacity:1}}
+html:not([data-anim=full]) .mv5-ses:not(.mv5-still){animation:mv5-fade 120ms linear both}
+
+/* ---- 2 · Próximos días con chapas v5 ---- */
+.pdays .pd-row .pd-chip:not(#v5#v5#v5){width:44px;height:46px;border-radius:15px;border:1.5px solid transparent;
+  background:var(--v5-hi) padding-box,var(--v5-core) padding-box,
+    conic-gradient(from 210deg,#FF3B2F,color-mix(in srgb,var(--c) 75%,#FF8A1F),#FFD23F,color-mix(in srgb,var(--c) 75%,#FF8A1F),#FF3B2F) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,240,220,.2),inset 0 -3px 6px rgba(0,0,0,.38),0 6px 14px -8px color-mix(in srgb,var(--c) 70%,transparent)}
+@supports not (color:color-mix(in srgb,red 50%,blue)){
+  .pdays .pd-row .pd-chip:not(#v5#v5#v5){
+    background:var(--v5-hi) padding-box,var(--v5-core) padding-box,conic-gradient(from 210deg,#FF3B2F,#FF8A1F,#FFD23F,#FF8A1F,#FF3B2F) border-box;
+    box-shadow:inset 0 1px 0 rgba(255,240,220,.2),inset 0 -3px 6px rgba(0,0,0,.38)}}
+.pdays .pd-row .pd-chip i:not(#v5#v5#v5){color:#FFD66A;font:800 9.5px var(--font);letter-spacing:.08em}
+.pdays .pd-row .pd-chip b:not(#v5#v5#v5){color:#FFF3E8;font:800 17px var(--fd);text-shadow:0 1px 0 rgba(0,0,0,.35)}
+/* día de descanso: anillo apagado */
+.pdays .pd-row.static .pd-chip:not(#v5#v5#v5){
+  background:var(--v5-hi) padding-box,var(--v5-core) padding-box,linear-gradient(160deg,rgba(255,225,190,.34),rgba(255,225,190,.12)) border-box}
+.pdays .pd-row.static .pd-chip b:not(#v5#v5#v5){color:#EBD6CA}
+/* primer día de entreno: chapa de llama + fila encendida */
+.pdays .pd-row.first:not(#v5#v5#v5){
+  background:linear-gradient(90deg,rgba(255,138,31,.24),rgba(255,138,31,.05) 55%,transparent)}
+.pdays .pd-row.first .pd-chip:not(#v5#v5#v5){
+  background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.5),transparent 55%) padding-box,var(--v5-flame) padding-box,
+    linear-gradient(160deg,#FFF1C2,#FFB43A) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 6px rgba(150,20,0,.25),0 8px 18px -8px rgba(255,100,30,.85),0 0 0 3px rgba(255,214,106,.16)}
+.pdays .pd-row.first .pd-chip i:not(#v5#v5#v5),
+.pdays .pd-row.first .pd-chip b:not(#v5#v5#v5){color:#2A0A05;text-shadow:none}
+.pdays .pd-row.first .tx b:not(#v5#v5#v5){color:#FFF8F1}
+/* chevron redondo */
+.pdays .pd-row .chev:not(#v5#v5#v5){position:relative;flex:none;width:28px;height:28px;margin:0 0 0 auto;border:0;border-radius:50%;
+  transform:none;opacity:1;background:rgba(255,235,215,.1);
+  box-shadow:inset 0 0 0 1px rgba(255,225,190,.24),inset 0 1px 0 rgba(255,245,230,.2)}
+.pdays .pd-row .chev:not(#v5#v5#v5)::before{content:'';position:absolute;left:50%;top:50%;width:7px;height:7px;
+  border-right:2px solid #FFE3CC;border-top:2px solid #FFE3CC;border-radius:1px;transform:translate(-68%,-50%) rotate(45deg)}
+.pdays .pd-row.first .chev:not(#v5#v5#v5){background:rgba(255,214,106,.16);box-shadow:inset 0 0 0 1px rgba(255,214,106,.5)}
+.pdays .pd-row.first .chev:not(#v5#v5#v5)::before{border-color:#FFD66A}
+@media (prefers-reduced-transparency:reduce){
+  .pdays .pd-row.first:not(#v5#v5#v5){background:rgba(90,18,8,.97)}}
+
+/* ---- 3 · Pastilla «Serie X de N · nombre» bajo el título compacto ---- */
+.mv5-pill{position:fixed;z-index:39;left:50%;top:calc(env(safe-area-inset-top,0px) + var(--v4b-bar-h,52px) + 8px);
+  display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);min-height:44px;padding:0 16px 0 18px;margin:0;
+  border:1.5px solid transparent;border-radius:99px;cursor:pointer;
+  background:linear-gradient(rgba(42,6,5,.95),rgba(42,6,5,.95)) padding-box,
+    linear-gradient(135deg,rgba(255,226,160,.7),rgba(255,138,31,.45) 45%,rgba(255,59,47,.55)) border-box;
+  box-shadow:0 14px 30px -14px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,245,230,.16);
+  color:#FFF3E8;font:650 13.5px/1.2 var(--font);-webkit-backdrop-filter:none;backdrop-filter:none;
+  opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,0)}
+.mv5-pill.mv5-on{opacity:1;visibility:visible;pointer-events:auto}
+body:not(.ex) .mv5-pill{display:none}
+.mv5-pt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv5-dots{flex:none;display:flex;gap:4px}
+.mv5-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,235,215,.22);box-shadow:inset 0 0 0 1px rgba(255,225,190,.3)}
+.mv5-dots i.on{background:var(--v5-flame);box-shadow:0 0 8px rgba(255,138,31,.6)}
+.mv5-pill:focus-visible{outline:2px solid #FFD66A;outline-offset:2px}
+html[data-anim=full] .mv5-pill{transform:translate(-50%,-10px);
+  transition:opacity 180ms linear,transform 320ms var(--mv-spring,cubic-bezier(.34,1.5,.64,1)),visibility 0s 320ms}
+html[data-anim=full] .mv5-pill.mv5-on{transform:translate(-50%,0);
+  transition:opacity 180ms linear,transform 320ms var(--mv-spring,cubic-bezier(.34,1.5,.64,1)),visibility 0s}
+html[data-anim=full] .mv5-pill.mv5-on:active{transform:translate(-50%,0) scale(.97)}
+html:not([data-anim=full]) .mv5-pill{transition:opacity 120ms linear,visibility 0s 120ms}
+html:not([data-anim=full]) .mv5-pill.mv5-on{transition:opacity 120ms linear,visibility 0s}
+@media (prefers-reduced-motion:reduce){
+  .mv5-pill,.mv5-pill.mv5-on{transform:translate(-50%,0)!important;transition:opacity 120ms linear,visibility 0s!important}
+  .mv5-ses .mv5-seg i{animation:none!important}}
+
+/* ====
+   MV5-B · TU SEMANA, PROGRESO POR EJERCICIO, MODO OLED, FILTROS
+   Sin backdrop-filter. Movimiento solo bajo html[data-anim=full] (transform/opacity).
+   ==== */
+
+/* ---- 1 · Tarjeta «Tu semana» ---- */
+.mv5-wk{position:relative;margin:4px 0 16px;padding:16px 16px 14px;border-radius:26px;border:1px solid rgba(255,225,190,.22);
+  background:linear-gradient(135deg,rgba(255,235,215,.16),rgba(255,235,215,.05)),rgba(58,8,7,.35);
+  box-shadow:inset 0 1px 0 rgba(255,245,230,.24),0 20px 36px -24px rgba(30,0,0,.85)}
+.mv5-wkh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 12px}
+.mv5-wkh b{font:700 16px/1.2 var(--fd);letter-spacing:-.02em;color:#FFF8F1}
+.mv5-wkh span{font:600 12.5px var(--font);color:#FFF3E8}
+.mv5-wkg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.mv5-wkg>div{min-width:0}
+.mv5-wkg b{display:block;font:700 19px/1.1 var(--fd);letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+.mv5-wkg>div>span:last-child{display:block;margin-top:5px;font:500 12px/1.2 var(--font);color:#FFF3E8}
+.mv5-d5{display:flex;justify-content:center;gap:4px;height:22px;align-items:center}
+.mv5-d5 i{width:8px;height:8px;border-radius:50%;background:rgba(255,235,215,.2);box-shadow:inset 0 0 0 1px rgba(255,225,190,.32)}
+.mv5-d5 i.on{background:var(--v5-flame,linear-gradient(135deg,#FFD23F,#FF8A1F,#FF3B2F));box-shadow:0 0 8px rgba(255,138,31,.55)}
+.mv5-bars{display:flex;align-items:flex-end;gap:8px;height:64px;margin:14px 4px 0;padding-bottom:16px;position:relative}
+.mv5-bars>div{flex:1;height:100%;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.mv5-bars i{display:block;width:100%;max-width:22px;height:100%;border-radius:7px;transform-origin:50% 100%;
+  background:linear-gradient(180deg,#FFE066,#FF9A1F 50%,#E8352B);box-shadow:inset 0 -3px 5px rgba(150,20,0,.3)}
+.mv5-bars i.z{height:8px;transform:none!important;background:rgba(70,8,6,.55);box-shadow:inset 0 0 0 1px rgba(255,225,190,.14)}
+.mv5-bars span{position:absolute;bottom:-16px;left:0;right:0;text-align:center;font:600 11px/1 var(--font);color:#FFF3E8}
+.mv5-bars .t span{color:#FFD66A}
+.mv5-tip{margin:12px 2px 0;padding-top:11px;border-top:1px solid rgba(255,225,190,.16);font:600 13.5px/1.4 var(--font);color:#FFF3E8}
+.mv5-tip b{color:#FFD66A}
+/* vista previa fantasma */
+.mv5-ghost .mv5-wkg b{width:34px;height:18px;margin:0 auto;border-radius:6px;background:rgba(255,235,215,.12);color:transparent}
+.mv5-ghost .mv5-bars i{background:rgba(255,235,215,.12);box-shadow:none}
+.mv5-ghost svg{display:block;width:100%;height:30px;margin-top:10px}
+.mv5-ghost svg polyline{fill:none;stroke:rgba(255,235,215,.22);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 5}
+.mv5-ghost .mv5-tip{text-align:center}
+
+/* ---- 2 · Progreso por ejercicio ---- */
+.mv5-pex{margin:0 0 18px;border-radius:22px;border:1px solid rgba(255,225,190,.2);overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,235,215,.11),rgba(255,235,215,.035))}
+.mv5-pex>summary{display:flex;align-items:center;min-height:56px;padding:12px 18px;font:650 15.5px var(--font);color:#FFF8F1;cursor:pointer;list-style:none}
+.mv5-pex>summary::-webkit-details-marker{display:none}
+.mv5-pex>summary::after{content:'';width:8px;height:8px;margin-left:auto;border-right:2px solid #FFE3CC;border-bottom:2px solid #FFE3CC;transform:rotate(45deg)}
+.mv5-pex[open]>summary::after{transform:rotate(225deg)}
+.mv5-pex>summary:focus-visible{outline:2px solid #FFD66A;outline-offset:-3px}
+.mv5-pe{display:grid;grid-template-columns:minmax(0,1fr) 92px auto;align-items:center;gap:10px;min-height:56px;padding:8px 16px 8px 18px;
+  border-top:1px solid rgba(255,225,190,.12);color:#FFF3E8;text-decoration:none}
+.mv5-pe b{font:600 14.5px/1.25 var(--font);color:#FFF8F1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv5-pe small{display:block;margin-top:3px;font:500 12px var(--font);color:#FFF3E8}
+.mv5-sp{width:92px;height:28px;overflow:visible}
+.mv5-sp polyline{fill:none;stroke:#FFB43A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.mv5-sp circle{fill:#FFD66A}
+.mv5-rec{justify-self:end;padding:3px 9px;border-radius:99px;background:#FFD66A;color:#2A0A05;font:800 11px/1.3 var(--font)}
+.mv5-pe .mv5-nr{width:48px}
+.mv5-pempty{margin:0;padding:4px 18px 16px;font:500 13px/1.45 var(--font);color:#FFF3E8}
+
+/* entrada: solo completo; lite = fundido corto */
+@keyframes mv5-rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes mv5-bar{from{transform:scaleY(0)}}
+@keyframes mv5-fd{from{opacity:0}to{opacity:1}}
+html[data-anim=full] .mv5-wk:not(.mv5-still),
+html[data-anim=full] .mv5-pex:not(.mv5-still){animation:mv5-rise 360ms var(--mv-glide,cubic-bezier(.2,.8,.2,1)) both}
+html[data-anim=full] .mv5-wk:not(.mv5-still) .mv5-bars i:not(.z){animation:mv5-bar 520ms var(--mv-spring,cubic-bezier(.34,1.5,.64,1)) calc(80ms + var(--k,0) * 40ms) backwards}
+html:not([data-anim=full]) .mv5-wk:not(.mv5-still),
+html:not([data-anim=full]) .mv5-pex:not(.mv5-still){animation:mv5-fd 120ms linear both}
+@media (prefers-reduced-motion:reduce){
+  .mv5-wk,.mv5-pex,.mv5-wk .mv5-bars i{animation:mv5-fd 120ms linear both!important}
+  .mv5-wk .mv5-bars i{animation:none!important}}
+
+/* ---- 3 · Modo OLED ---- */
+html.oled{--bg:#140201}
+html.oled body::before{background:#140201}
+html.oled .aur{opacity:.5}
+html.oled .aur3{opacity:.4}
+html.oled .brs3,html.oled .brs{opacity:.45}
+
+/* ---- 4 · Filtros de Ejercicios ---- */
+#exlist [data-f="0"]{display:none!important}
+.mv5-flt{margin:0 0 6px}
+.mv5-chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 8px;padding:2px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mv5-chips::-webkit-scrollbar{display:none}
+.mv5-chip{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,225,190,.26);
+  background:rgba(255,235,215,.1);color:#FFF3E8;font:600 14px var(--font);white-space:nowrap;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,245,230,.2);-webkit-backdrop-filter:none;backdrop-filter:none}
+.mv5-chip[aria-pressed=true]{color:#2A0A05;border-color:rgba(255,240,214,.55);
+  background:radial-gradient(120% 95% at 28% 0%,rgba(255,255,255,.4),transparent 56%),linear-gradient(90deg,#FF3B2F,#FF8A1F 55%,#FFD23F);
+  box-shadow:0 8px 18px -10px rgba(255,100,30,.85),inset 0 1px 0 rgba(255,255,255,.6)}
+.mv5-chip:focus-visible{outline:2px solid #FFD66A;outline-offset:2px}
+html[data-anim=full] .mv5-chip{transition:transform 260ms var(--mv-spring,cubic-bezier(.34,1.5,.64,1))}
+html[data-anim=full] .mv5-chip:active{transform:scale(.95);transition-duration:90ms}
 </style></head><body class="cover">
 <div class='aur' aria-hidden='true'><i></i><i></i></div>
 <div class='brs' aria-hidden='true'><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -2380,7 +3297,7 @@ html[data-anim=full] .a-glint.run::before{animation:mv-sheen 520ms var(--mv-glid
 <a class='btn' style='--c:#FF8A1F' href='#start'><span class='tx'><b>Empezar aquí</b><span class='s'>Tu nivel, material y primera sesión</span></span><i class='chev'></i></a>
 <a class='btn' id='cvplan' style='--c:#FFC24A' href='#perfil'><span class='tx'><b>Mi plan</b><span class='s'>Elige nivel y días para personalizar</span></span><i class='chev'></i></a>
 <a class='btn' id='cvhoy' style='--c:#FFC24A' href='#hoy'><span class='tx'><b>¿Qué hago hoy?</b><span class='s'>Abre la sesión de tu día</span></span><i class='chev'></i></a>
-<a class='btn inst' id='install' style='--c:#FFD66A' href='#'><span class='tx'><b>Instalar en el teléfono</b><span class='s'>Se abre como una app y funciona sin internet</span></span></a></div>
+<a class='btn inst' id='install' role='button' style='--c:#FFD66A' href='#'><span class='tx'><b>Instalar en el teléfono</b><span class='s'>Se abre como una app y funciona sin internet</span></span></a></div>
 <div class='legend'><span style='--c:#FFC24A'>Nivel 1</span><span style='--c:#FF8A1F'>Nivel 2</span><span style='--c:#FF5A3C'>Nivel 3</span><span style='--c:#FFD66A'>Barra</span></div>
 <p class='muted small'>Ilustraciones, no fotografías. No sustituye una valoración médica.</p></section>
 <section class='pg' id='index' data-title='Menú' style='--c:#FF5A3C'><header><div class='kick' style='--c:#FF5A3C'>Todo el programa</div><h1>Menú</h1></header><h2 style='--c:#FF5A3C'>Empieza</h2><div class='grp'><a class='btn' href='#start' style='--c:#FF8A1F'><span class='tx'><b>Empieza aquí</b><span class='s'>Nivel, material y primera sesión</span></span><i class='chev'></i></a><a class='btn' href='#hoy' style='--c:#FFC24A'><span class='tx'><b>¿Qué hago hoy?</b><span class='s'>Abre la sesión de tu día</span></span><i class='chev'></i></a><a class='btn' href='#perfil' style='--c:#FFC24A'><span class='tx'><b>Mi plan</b><span class='s'>Nivel, días por semana y fecha de inicio</span></span><i class='chev'></i></a><a class='btn' href='#reloj' style='--c:#FFD66A'><span class='tx'><b>Temporizador</b><span class='s'>Descansos e intervalos de HIIT</span></span><i class='chev'></i></a><a class='btn' href='#camino' style='--c:#FF5A3C'><span class='tx'><b>Elige tu camino</b><span class='s'>Niveles 1, 2 y 3 y la barra</span></span><i class='chev'></i></a><a class='btn' href='#plan' style='--c:#FF8A1F'><span class='tx'><b>Tu plan de la semana</b><span class='s'>5 días o 4 días si duermes mal</span></span><i class='chev'></i></a></div><h2 style='--c:#FF5A3C'>Entrena</h2><div class='grp'><a class='btn' href='#n1' style='--c:#FFC24A'><span class='tx'><b>Nivel 1 · Principiante</b><span class='s'>Circuito base de 3 días</span></span><i class='chev'></i></a><a class='btn' href='#n2' style='--c:#FF8A1F'><span class='tx'><b>Nivel 2 · Intermedio</b><span class='s'>Días 1 a 5 y variantes para muñecas</span></span><i class='chev'></i></a><a class='btn' href='#n3' style='--c:#FF5A3C'><span class='tx'><b>Nivel 3 · Avanzado</b><span class='s'>Variantes y plan de 12 semanas</span></span><i class='chev'></i></a><a class='btn' href='#barra' style='--c:#FFD66A'><span class='tx'><b>Barra de dominadas</b><span class='s'>Camino a la primera dominada</span></span><i class='chev'></i></a><a class='btn' href='#apoyo' style='--c:#FFAE5C'><span class='tx'><b>Apoyo y días difíciles</b><span class='s'>Toalla, silla, viaje, exprés y volver</span></span><i class='chev'></i></a></div><h2 style='--c:#FF5A3C'>Aprende</h2><div class='grp'><a class='btn' href='#warm' style='--c:#FFC24A'><span class='tx'><b>Calentamiento y muñecas</b><span class='s'>Antes de cada sesión</span></span><i class='chev'></i></a><a class='btn' href='#mov' style='--c:#FFC24A'><span class='tx'><b>Movilidad y prevención</b><span class='s'>Seis ejercicios y señales de alerta</span></span><i class='chev'></i></a><a class='btn' href='#rir' style='--c:#FF8A1F'><span class='tx'><b>Esfuerzo (RIR) y última serie al fallo</b><span class='s'>Cuánto apretar y cuándo</span></span><i class='chev'></i></a><a class='btn' href='#prog' style='--c:#FF8A1F'><span class='tx'><b>Progresión y qué hacer después</b><span class='s'>Cuándo subir y cuándo descansar</span></span><i class='chev'></i></a><a class='btn' href='#sueno' style='--c:#FFC24A'><span class='tx'><b>Sueño y comida</b><span class='s'>Mínimos que sí funcionan</span></span><i class='chev'></i></a><a class='btn' href='#nutri' style='--c:#FFC24A'><span class='tx'><b>Nutrición</b><span class='s'>Proteína, comidas y calorías</span></span><i class='chev'></i></a></div><h2 style='--c:#FF5A3C'>Busca y anota</h2><div class='grp'><a class='btn' href='#exindex' style='--c:#FFAE5C'><span class='tx'><b>Buscar un ejercicio</b><span class='s'>Lista por nombre con página</span></span><i class='chev'></i></a><a class='btn' href='#registro' style='--c:#FFAE5C'><span class='tx'><b>Registro y test de control</b><span class='s'>Campos para escribir y calendario</span></span><i class='chev'></i></a></div></section>
@@ -2644,7 +3561,7 @@ html[data-anim=full] .a-glint.run::before{animation:mv-sheen 520ms var(--mv-glid
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var K_DATA='rutina_data_v6',K_LAST='rutina_last',K_PROF='rutina_prof_v1',K_LOG='rutina_log_v1',K_BAK='rutina_bak_v1',K_WL='rutina_welcome_v1',K_SES='rutina_ses_v1';
 function rd(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function wr(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function wr(k,v){try{localStorage.setItem(k,v);return true}catch(e){if(!wr._w){wr._w=1;try{toast('No se pudo guardar: almacenamiento lleno o bloqueado','')}catch(_){}}return false}}
 function jp(s,d){try{var o=JSON.parse(s);return o&&typeof o==='object'?o:d}catch(e){return d}}
 if(/Chrome\//.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent)&&!window.matchMedia('(prefers-reduced-transparency:reduce)').matches)document.documentElement.classList.add('rf');
 var firstVisit=!rd(K_WL);
@@ -2784,14 +3701,14 @@ function seq(p){var a=[{k:'ready',d:5,l:'Prepárate',s:p.name}];
     var end=k===p.per,d=end?p.rr:p.rest;
     if(d>0)a.push({k:end?'rrest':'rest',d:d,l:end?'Pausa de ronda':'Pausa',s:end?'Siguiente: ronda '+(r+1)+' de '+p.rounds:(p.per>1?'Siguiente: ejercicio '+(k+1)+' de '+p.per:'Ronda '+r+' de '+p.rounds)})}
   return a}
-function wl(on){try{if(on&&navigator.wakeLock){navigator.wakeLock.request('screen').then(function(l){T.wl=l}).catch(function(){})}else if(T.wl){T.wl.release();T.wl=null}}catch(e){}}
+function wl(on){try{if(on&&navigator.wakeLock){navigator.wakeLock.request('screen').then(function(l){T.wl=l;l.addEventListener('release',function(){if(T.wl===l)T.wl=null})}).catch(function(){})}else if(T.wl){T.wl.release();T.wl=null}}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&T.mode&&T.mode!=='done'&&!T.wl)wl(true)});
 function begin(){ac();clearInterval(T.iv);T.iv=setInterval(tick,200);wl(true);setPhase(0,true)}
-function setPhase(i,silent){T.i=i;var p=T.ph[i];T.tot=p.d;T.end=Date.now()+p.d*1000;T.paused=false;T.last=-1;
+function setPhase(i,silent,base){T.i=i;var p=T.ph[i];T.tot=p.d;T.end=(base||Date.now())+p.d*1000;T.paused=false;T.last=-1;
   if(!silent){if(p.k==='work'){vib([120,60,120]);beep(988,.35,.3)}else if(p.k==='rest'||p.k==='rrest'){vib(200);beep(587,.3,.25)}}
   render()}
 function tick(){if(!T.mode||T.mode==='done'||T.paused)return;var rem=(T.end-Date.now())/1000;
-  if(rem<=0){if(T.i+1<T.ph.length)setPhase(T.i+1);else finish();return}
+  if(rem<=0){var ni=T.i+1,ne=T.end;while(ni<T.ph.length&&ne+T.ph[ni].d*1000<=Date.now()){ne+=T.ph[ni].d*1000;ni++}if(ni<T.ph.length)setPhase(ni,false,ne);else finish();return}
   var s=Math.ceil(rem);if(s!==T.last){T.last=s;if(s<=3&&s>=1&&T.ph[T.i].d>3){beep(s===1?880:660,.09,.2);vib(25)}}
   render()}
 function finish(){T.mode='done';clearInterval(T.iv);wl(false);vib([250,120,250,120,500]);beep(784,.18,.3);setTimeout(function(){beep(988,.18,.3)},220);setTimeout(function(){beep(1318,.4,.3)},440);render();setTimeout(function(){if(T.mode==='done'){T.mode=null;render()}},9000)}
@@ -3247,10 +4164,10 @@ function renderCover(){var a=$('#cvhoy .s'),b=$('#cvplan .s');if(!a)return;
 
 /* ---------- respaldo ---------- */
 var msg=$('#toolmsg');function say(t){if(msg)msg.textContent=t}
-function bundle(){return JSON.stringify({app:'rutina-en-casa',v:7,t:new Date().toISOString(),data:data,prof:prof,log:log,last:rd(K_LAST)})}
-function restore(txt){var o=jp(txt,null);if(!o||o.app!=='rutina-en-casa'||!o.data)throw new Error('formato');
+function bundle(){return JSON.stringify({app:'rutina-en-casa',v:7,t:new Date().toISOString(),data:data,prof:prof,log:log,last:rd(K_LAST),ses:ses})}
+function restore(txt){var o=jp(txt,null);if(!o||o.app!=='rutina-en-casa'||!o.data||typeof o.data!=='object')throw new Error('formato');wr('rutina_prev_v1',bundle());
   data=o.data;prof=Object.assign({level:2,days:5,start:'',snd:1,vib:1,auto:1},o.prof||{});log=o.log||{};log.ex=log.ex||{};log.done=log.done||{};
-  saveData();saveProf();saveLog();if(o.last)wr(K_LAST,o.last);applyForms();$$('.pg').forEach(function(pg){if(pg._drawEx)pg._drawEx()});refresh()}
+  saveData();saveProf();saveLog();if(o.ses&&typeof o.ses==='object'){ses=o.ses;saveSes()}if(o.last)wr(K_LAST,o.last);applyForms();$$('.pg').forEach(function(pg){if(pg._drawEx)pg._drawEx()});refresh()}
 var bke=$('#bkexp');if(bke)bke.onclick=function(){var txt=bundle();
   try{var bl=new Blob([txt],{type:'application/json'}),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='rutina-respaldo-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},600);wr(K_BAK,today());say('Respaldo guardado en tus descargas.');toast('Respaldo guardado','ok');renderDash()}
   catch(e){if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){wr(K_BAK,today());say('No se pudo descargar; copié el respaldo. Pégalo en tus notas.')},function(){say('No se pudo guardar el respaldo.')});else say('No se pudo guardar el respaldo.')}};
@@ -3349,7 +4266,7 @@ document.addEventListener('pointerdown',function(e){var el=e.target.closest(PS);
 /* ---------- instalar como app ---------- */
 var dp;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var b=$('#install');if(b)b.classList.add('on')});
 var ib=$('#install');if(ib)ib.onclick=function(e){e.preventDefault();if(dp){dp.prompt();dp=null;ib.classList.remove('on')}};
-if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(function(){});
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){var hadCtl=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(function(){});navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadCtl)toast('Hay una versión nueva. Se verá al abrir la app otra vez.','ok')});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}
 })();
 
 ;(function(){
@@ -3651,9 +4568,7 @@ function calm(){return (mq&&mq.matches)||!full()}
    posición de scroll, y se desvanece mientras la nueva ya está entrando.
    Resultado: fundido cruzado, sin el parpadeo de fondo vacío.
    --------------------------------------------------------------------- */
-var prev=q('.pg.on'),preY=0,preT=0,savedY=0;
-window.addEventListener('scroll',function(){savedY=window.scrollY},{passive:true});
-document.addEventListener('pointerdown',function(){preY=window.scrollY;preT=Date.now()},{capture:true,passive:true});
+var prev=q('.pg.on');
 
 function unOverlay(el){if(!el)return;el.classList.remove('mv-out');el.style.removeProperty('--mv-top');clearTimeout(el._mo)}
 
@@ -3664,11 +4579,6 @@ function onRoute(){
   if(!old||old===now)return;
   qa('.mv-rv',old).forEach(function(c){c.classList.remove('mv-rv','mv-on')});
   if(calm())return;
-  var y=(Date.now()-preT<1600)?preY:savedY;
-  old.style.setProperty('--mv-top',(-Math.round(y||0))+'px');
-  old.classList.add('mv-out');
-  clearTimeout(old._mo);
-  old._mo=setTimeout(function(){unOverlay(old)},220);
   armReveal(now);
   setTimeout(fixLens,620);
 }
@@ -4275,5 +5185,959 @@ document.addEventListener('visibilitychange',function(){
   scanDone();
 });
 
+})();
+
+/* ====
+   MOTION V3 · «BRASA VIVA 3»  (anim_v3.js)
+   Pegar al FINAL del JS, después de MOTION V2.5 / SESIÓN 15.
+   Autocontenido: no usa funciones internas de la app. Solo lee el DOM
+   (nav.bar, a.on, html[data-anim], .chip.g) y crea sus propios nodos.
+   · Lente «Liquid Glass» .lv3 (resorte propio, estiramiento por velocidad,
+     inflado al mantener, arrastre con el dedo, destello al llegar).
+   · Fondo vivo .aur3 / .brs3 con paralaje de scroll.
+   · Insignia de racha sobre la pestaña «Hoy».
+   · Todo lo animado solo existe con data-anim=full y sin prefers-reduced-motion;
+     al salir de ese modo se desmonta y vuelve la lente antigua.
+   ==== */
+(function(){
+'use strict';
+var AUTO_RACHA=true;               /* false = sin insignia de racha en «Hoy» */
+var root=document.documentElement,doc=document;
+var mqRM=window.matchMedia?window.matchMedia('(prefers-reduced-motion:reduce)'):null;
+function isOn(){return root.getAttribute('data-anim')==='full'&&!(mqRM&&mqRM.matches)}
+function clamp(v,a,b){return v<a?a:v>b?b:v}
+var raf=window.requestAnimationFrame.bind(window),caf=window.cancelAnimationFrame.bind(window);
+/* trabajo no urgente: fuera del camino del cambio de pantalla */
+var later=window.requestIdleCallback?function(f){window.requestIdleCallback(f,{timeout:700})}:function(f){setTimeout(f,80)};
+window.mv3=window.mv3||{};window.mv3.later=later;
+
+var nav=null;
+
+/* ------------------------------------------------------------------
+   1 · LENTE DE LA BARRA
+   ------------------------------------------------------------------ */
+var lv=null,lvMO=null,lvRO=null,lensUp=false;
+var S={x:0,v:0,tx:0,w:0,pr:0,pv:0,pt:0};      /* posición, velocidad, destino, ancho, inflado (resorte) */
+var shown=false,loop=0,lastT=0,pendFlash=false,flashN=0;
+var pressed=false,dragging=false,pid=-1,grab=0,sx0=0,blockClick=false,blockT=0,hovA=null;
+
+function render(){
+  var sp=Math.abs(S.v),st=Math.min(sp/3800,.22);
+  var inf=1+.1*S.pr;
+  lv.style.transform='translate3d('+S.x.toFixed(2)+'px,0,0) scale('+((1+st)*inf).toFixed(4)+','+((1-st*.5)*inf).toFixed(4)+')';
+}
+function flash(){
+  flashN^=1;lv.classList.remove(flashN?'f2':'f1');lv.classList.add(flashN?'f1':'f2');
+}
+function step(t){
+  loop=0;if(!lensUp)return;
+  var dt=Math.min((t-lastT)/1000||.016,.034);lastT=t;
+  /* resorte de posición: más duro al arrastrar, algo rebotón al encajar */
+  var k=dragging?620:290,c=dragging?2*Math.sqrt(k)*.95:2*Math.sqrt(k)*.62;
+  var a=k*(S.tx-S.x)-c*S.v;S.v+=a*dt;S.x+=S.v*dt;
+  /* resorte del inflado */
+  var pk=300,pc=2*Math.sqrt(pk)*.55;
+  S.pv+=(pk*(S.pt-S.pr)-pc*S.pv)*dt;S.pr+=S.pv*dt;
+  if(pendFlash&&Math.abs(S.tx-S.x)<Math.max(4,S.w*.05)&&!dragging){pendFlash=false;flash()}
+  var rest=Math.abs(S.tx-S.x)<.15&&Math.abs(S.v)<3&&Math.abs(S.pt-S.pr)<.01&&Math.abs(S.pv)<.05;
+  if(rest){S.x=S.tx;S.v=0;S.pr=S.pt;S.pv=0;render();return}
+  render();loop=raf(step);
+}
+function start(){if(!loop&&lensUp){lastT=performance.now();loop=raf(step)}}
+
+function anchors(){return nav?nav.querySelectorAll('a'):[]}
+function retarget(snap){
+  if(!lensUp||!nav)return;
+  var a=nav.querySelector('a.on');
+  if(!a||!a.offsetWidth||nav.classList.contains('hide')){if(!lv.classList.contains('off'))lv.classList.add('off');shown=false;return}
+  var w=a.offsetWidth,x=a.offsetLeft;
+  if(S.w!==w){S.w=w;lv.style.width=w+'px'}
+  if(lv.classList.contains('off'))lv.classList.remove('off');
+  if(dragging)return;
+  var far=Math.abs(x-S.x)>6;
+  S.tx=x;
+  if(snap||!shown){shown=true;S.x=x;S.v=0;render();return}
+  if(far)pendFlash=true;
+  start();
+}
+function lensX(e){var r=nav.getBoundingClientRect();return e.clientX-r.left}
+function nearest(cx){
+  var as=anchors(),best=null,bd=1e9;
+  for(var i=0;i<as.length;i++){var d=Math.abs(cx-(as[i].offsetLeft+as[i].offsetWidth/2));if(d<bd){bd=d;best=as[i]}}
+  return best;
+}
+function setHov(a){if(hovA===a)return;if(hovA)hovA.classList.remove('mv3-hov');hovA=a;if(a)a.classList.add('mv3-hov')}
+function onDown(e){
+  if(!lensUp||(e.pointerType==='mouse'&&e.button!==0))return;
+  var a=nav.querySelector('a.on');if(!a||!shown)return;
+  var lx=lensX(e);
+  if(lx>=a.offsetLeft&&lx<=a.offsetLeft+a.offsetWidth){
+    pressed=true;pid=e.pointerId;sx0=e.clientX;grab=lx-S.x;S.pt=1;start()}
+}
+function onMove(e){
+  if(!pressed||e.pointerId!==pid)return;
+  if(!dragging){
+    if(Math.abs(e.clientX-sx0)<7)return;
+    dragging=true;
+    try{nav.setPointerCapture(pid)}catch(_){}
+  }
+  var as=anchors();if(!as.length)return;
+  var min=as[0].offsetLeft,max=as[as.length-1].offsetLeft;
+  S.tx=clamp(lensX(e)-grab,min-4,max+4);
+  setHov(nearest(S.tx+S.w/2));
+  start();
+}
+function endPress(e,cancel){
+  if(!pressed||(e&&e.pointerId!==pid))return;
+  var wasDrag=dragging,target=null;
+  pressed=false;dragging=false;S.pt=0;
+  if(wasDrag){
+    target=cancel?null:nearest(S.tx+S.w/2);
+    try{nav.releasePointerCapture(pid)}catch(_){}
+  }
+  setHov(null);pid=-1;
+  if(wasDrag){
+    var cur=nav.querySelector('a.on');
+    if(target&&target!==cur){pendFlash=true;S.tx=target.offsetLeft;start();target.click()}   /* navega ANTES de bloquear clics */
+    else{retarget(false)}
+    /* el clic que el navegador genera al soltar un arrastre se descarta */
+    blockClick=true;clearTimeout(blockT);blockT=setTimeout(function(){blockClick=false},200);
+  }else start();
+}
+function onUp(e){endPress(e,false)}
+function onCancel(e){endPress(e,true)}
+function onDragStart(e){e.preventDefault()}      /* sin arrastre nativo de enlaces: cancelaría el gesto */
+function onClick(e){if(blockClick){e.preventDefault();e.stopPropagation()}}
+/* con toque, el navegador captura el puntero en el enlace y al pasarlo a nav avisa de la pérdida en el enlace: solo cuenta la de nav */
+function onLostCapture(e){if(e.target===nav&&pressed&&dragging)endPress(e,true)}
+
+var resizeT=0;
+function onResize(){if(resizeT)return;resizeT=raf(function(){resizeT=0;retarget(true)})}
+
+function lensOn(){
+  if(lensUp||!nav)return;
+  lv=doc.createElement('span');lv.className='lv3 off';lv.setAttribute('aria-hidden','true');
+  var f=doc.createElement('i');f.className='lv3-f';lv.appendChild(f);
+  nav.insertBefore(lv,nav.firstChild);
+  lensUp=true;shown=false;S.pt=0;S.pr=0;S.pv=0;S.v=0;S.w=0;
+  root.classList.add('mv3-lens');
+  nav.addEventListener('pointerdown',onDown);
+  nav.addEventListener('pointermove',onMove);
+  nav.addEventListener('pointerup',onUp);
+  nav.addEventListener('pointercancel',onCancel);
+  nav.addEventListener('lostpointercapture',onLostCapture);
+  nav.addEventListener('click',onClick,true);
+  nav.addEventListener('dragstart',onDragStart);
+  window.addEventListener('resize',onResize,{passive:true});
+  if(window.MutationObserver){
+    lvMO=new MutationObserver(function(){retarget(false)});
+    /* NO se observa el subárbol: .lv3 vive dentro de nav y cambiar sus clases
+       dispararía el observador en bucle. Solo nav, cada enlace y body. */
+    lvMO.observe(nav,{attributes:true,attributeFilter:['class']});
+    var as=anchors();for(var i=0;i<as.length;i++)lvMO.observe(as[i],{attributes:true,attributeFilter:['class']});
+    lvMO.observe(doc.body,{attributes:true,attributeFilter:['class']});
+  }
+  if(window.ResizeObserver){lvRO=new ResizeObserver(onResize);lvRO.observe(nav)}
+  retarget(true);
+}
+function lensOff(){
+  if(!lensUp)return;
+  lensUp=false;if(loop){caf(loop);loop=0}
+  nav.removeEventListener('pointerdown',onDown);
+  nav.removeEventListener('pointermove',onMove);
+  nav.removeEventListener('pointerup',onUp);
+  nav.removeEventListener('pointercancel',onCancel);
+  nav.removeEventListener('lostpointercapture',onLostCapture);
+  nav.removeEventListener('click',onClick,true);
+  nav.removeEventListener('dragstart',onDragStart);
+  window.removeEventListener('resize',onResize);
+  if(lvMO){lvMO.disconnect();lvMO=null}
+  if(lvRO){lvRO.disconnect();lvRO=null}
+  setHov(null);pressed=dragging=false;pendFlash=false;
+  if(lv&&lv.parentNode)lv.parentNode.removeChild(lv);lv=null;
+  root.classList.remove('mv3-lens');
+}
+
+/* ------------------------------------------------------------------
+   2 · FONDO VIVO: aurora (4 manchas) + brasas (2 profundidades)
+   ------------------------------------------------------------------ */
+var bg=null,bgScroll=false;
+var P={au:0,fa:0,ne:0,pAu:.035,pFa:.06,pNe:.12,lastY:0,loop:0};
+function rnd(a,b){return a+Math.random()*(b-a)}
+function mkEmbers(cls,n,o){
+  var c=doc.createElement('div');c.className='brs3'+(cls?' '+cls:'');c.setAttribute('aria-hidden','true');
+  for(var i=0;i<n;i++){
+    var e=doc.createElement('i'),t=rnd(o.t0,o.t1),s=e.style;
+    s.setProperty('--x',((i+Math.random()*.8)/n*100).toFixed(1)+'%');   /* repartidas a lo ancho */
+    s.setProperty('--s',rnd(o.s0,o.s1).toFixed(1)+'px');
+    s.setProperty('--t',t.toFixed(1)+'s');
+    s.setProperty('--d',(-Math.random()*t).toFixed(1)+'s');             /* ya a mitad de camino al empezar */
+    s.setProperty('--o',rnd(o.o0,o.o1).toFixed(2));
+    s.setProperty('--dx',rnd(-o.dx,o.dx).toFixed(0)+'px');
+    c.appendChild(e)}
+  return c}
+function readPar(){
+  try{var cs=getComputedStyle(root);
+    var a=parseFloat(cs.getPropertyValue('--mv-par-1')),b=parseFloat(cs.getPropertyValue('--mv-par-2')),d=parseFloat(cs.getPropertyValue('--mv-par-3'));
+    if(a>0)P.pAu=a;if(b>0)P.pFa=b;if(d>0)P.pNe=d}catch(_){}}
+/* paralaje: cada capa se desplaza un poco con el scroll y vuelve despacio */
+function parStep(){
+  P.loop=0;if(!bg)return;
+  P.au*=.93;P.fa*=.93;P.ne*=.93;
+  var done=Math.abs(P.au)<.05&&Math.abs(P.fa)<.05&&Math.abs(P.ne)<.05;
+  if(done){P.au=P.fa=P.ne=0}
+  bg.au.style.transform='translate3d(0,'+P.au.toFixed(2)+'px,0)';
+  bg.fa.style.transform='translate3d(0,'+P.fa.toFixed(2)+'px,0)';
+  bg.ne.style.transform='translate3d(0,'+P.ne.toFixed(2)+'px,0)';
+  if(!done)P.loop=raf(parStep)}
+function onScroll(){
+  if(!bg)return;
+  var y=window.pageYOffset||0,d=y-P.lastY;P.lastY=y;if(!d)return;
+  d=clamp(d,-120,120);
+  P.au=clamp(P.au-d*P.pAu,-24,24);P.fa=clamp(P.fa-d*P.pFa,-40,40);P.ne=clamp(P.ne-d*P.pNe,-70,70);
+  if(!P.loop)P.loop=raf(parStep)}
+function bgOn(){
+  if(bg)return;
+  readPar();
+  var au=doc.createElement('div');au.className='aur3';au.setAttribute('aria-hidden','true');
+  for(var i=0;i<4;i++)au.appendChild(doc.createElement('b'));
+  var fa=mkEmbers('far',8,{s0:2,s1:3.4,t0:21,t1:33,o0:.5,o1:.72,dx:16});
+  var ne=mkEmbers('',10,{s0:3.6,s1:6.4,t0:12,t1:20,o0:.68,o1:.95,dx:34});
+  var ref=doc.querySelector('.brs')||doc.querySelector('.aur');
+  var host=doc.body,before=ref?ref.nextSibling:host.firstChild;
+  host.insertBefore(au,before);host.insertBefore(fa,before);host.insertBefore(ne,before);
+  bg={au:au,fa:fa,ne:ne};
+  P.lastY=window.pageYOffset||0;P.au=P.fa=P.ne=0;
+  root.classList.add('mv3-bg');
+  if(!bgScroll){window.addEventListener('scroll',onScroll,{passive:true});bgScroll=true}
+}
+function bgOff(){
+  if(bgScroll){window.removeEventListener('scroll',onScroll);bgScroll=false}
+  if(P.loop){caf(P.loop);P.loop=0}
+  if(bg){[bg.au,bg.fa,bg.ne].forEach(function(n){if(n.parentNode)n.parentNode.removeChild(n)});bg=null}
+  root.classList.remove('mv3-bg');
+}
+
+/* ------------------------------------------------------------------
+   3 · INSIGNIA DE RACHA sobre «Hoy» (visible en todos los modos)
+   ------------------------------------------------------------------ */
+var bdN=-1,bdFlip=0;
+function badge(){
+  if(!AUTO_RACHA||!nav)return;
+  var a=nav.querySelector('a[href="#hoy"]');if(!a)return;
+  var chip=doc.querySelector('.chip.g'),m=chip?/(\d+)/.exec(chip.textContent||''):null,n=m?+m[1]:0;
+  var el=a.querySelector('.mv3-badge');
+  if(n<=0){if(el)el.parentNode.removeChild(el);a.removeAttribute('aria-label');bdN=0;return}
+  if(!el){el=doc.createElement('span');el.className='mv3-badge';el.setAttribute('aria-hidden','true');a.appendChild(el)}
+  if(n!==bdN){
+    el.textContent=n>99?'99+':String(n);
+    bdFlip^=1;el.classList.remove(bdFlip?'p2':'p1');el.classList.add(bdFlip?'p1':'p2');
+    a.setAttribute('aria-label','Hoy, racha de '+n+(n===1?' día':' días'));
+    bdN=n}
+}
+
+/* ------------------------------------------------------------------
+   4 · SINCRONIZACIÓN: modo de animación y movimiento reducido
+   ------------------------------------------------------------------ */
+function sync(){
+  if(isOn()){lensOn();bgOn()}else{lensOff();bgOff()}
+}
+function init(){
+  nav=doc.querySelector('nav.bar');
+  if(!nav)return;
+  if(window.MutationObserver)new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-anim']});
+  if(mqRM){if(mqRM.addEventListener)mqRM.addEventListener('change',sync);else if(mqRM.addListener)mqRM.addListener(sync)}
+  later(sync);
+  if(AUTO_RACHA){
+    later(badge);
+    var bt=0;
+    /* se agrupan los avisos: los count-up de «Hoy» tocan el DOM en cada frame */
+    var sched=function(ms){clearTimeout(bt);bt=setTimeout(function(){later(badge)},ms)};
+    window.addEventListener('hashchange',function(){sched(160)});
+    if(window.MutationObserver){
+      var hoy=doc.querySelector('#hoy');
+      if(hoy)new MutationObserver(function(){sched(300)}).observe(hoy,{childList:true,subtree:true});
+    }
+  }
+}
+if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+/* =====================================================================
+   anim_v4b.js · Pulido v4b (vanilla, sin librerías)
+   (pegado al final de src/anim.js)
+   - Título grande colapsable con IntersectionObserver (sin listeners de scroll).
+   - Pestaña activa correcta en #reloj, #test y #cal12.
+   No lee ni escribe localStorage (claves rutina_* intactas).
+   ===================================================================== */
+(function(){
+  'use strict';
+  var PAGINAS=['perfil','exindex','registro','ajustes','reloj','test'];
+  /* Página «hija» → pestaña padre de la barra inferior */
+  var PADRE={reloj:'#hoy',test:'#registro',cal12:'#registro'};
+
+  /* ---------- Barra compacta compartida ---------- */
+  var bar=document.createElement('div');
+  bar.className='v4b-bar';
+  bar.setAttribute('aria-hidden','true');
+  var txt=document.createElement('b');
+  bar.appendChild(txt);
+  document.body.appendChild(bar);
+
+  var io=null, pgActual=null;
+
+  function pintar(colapsado){
+    bar.classList.toggle('is-on',colapsado);
+    if(pgActual) pgActual.classList.toggle('v4b-col',colapsado);
+  }
+
+  function vincular(pg){
+    if(io){io.disconnect();io=null}
+    if(pgActual) pgActual.classList.remove('v4b-col');
+    bar.classList.remove('is-on');
+    pgActual=pg;
+    if(!pg||PAGINAS.indexOf(pg.id)<0) return;
+    var h1=pg.querySelector('header h1')||pg.querySelector('h1');
+    if(!h1) return;
+    txt.textContent=h1.textContent;          /* mismo texto, sin cambios */
+    /* Centinela: un píxel justo debajo del h1 */
+    var s=pg.querySelector('.v4b-sentinel');
+    if(!s){
+      s=document.createElement('i');
+      s.className='v4b-sentinel';
+      s.setAttribute('aria-hidden','true');
+      s.style.cssText='display:block;height:1px;margin-top:-1px;pointer-events:none';
+      h1.parentNode.insertBefore(s,h1.nextSibling);
+    }
+    var alto=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--v4b-bar-h'))||48;
+    io=new IntersectionObserver(function(e){
+      var x=e[0];
+      /* colapsa cuando el h1 ha pasado por debajo de la barra (sale por arriba) */
+      pintar(!x.isIntersecting && x.boundingClientRect.top<alto+40);
+    },{rootMargin:'-'+(alto+8)+'px 0px 0px 0px',threshold:0});
+    io.observe(s);
+  }
+
+  /* ---------- Pestaña activa ---------- */
+  function corregirTab(pg){
+    if(!pg||!PADRE[pg.id]) return;
+    var nav=document.querySelector('nav.bar');
+    if(!nav) return;
+    var dest=nav.querySelector("a[href='"+PADRE[pg.id]+"']");
+    if(!dest||dest.classList.contains('on')) return;
+    [].forEach.call(nav.querySelectorAll('a.on'),function(a){a.classList.remove('on')});
+    dest.classList.add('on');
+    /* Mueve la lente al centro de la pestaña (mismo mecanismo transform que el original) */
+    var lens=nav.querySelector('.lens');
+    if(lens){
+      var r=dest.getBoundingClientRect(), n=nav.getBoundingClientRect();
+      lens.style.transform='translateX('+(r.left-n.left)+'px)';
+      lens.style.width=r.width+'px';
+    }
+  }
+
+  function alCambiar(){
+    var pg=document.querySelector('.pg.on');
+    if(pg===pgActual && pg) { corregirTab(pg); return; }
+    /* rAF: espera a que el router termine de pintar la página */
+    requestAnimationFrame(function(){ vincular(pg); corregirTab(pg); });
+  }
+
+  /* Observa el cambio de clase .on en las páginas (no depende del router interno) */
+  var mo=new MutationObserver(alCambiar);
+  [].forEach.call(document.querySelectorAll('.pg'),function(p){
+    mo.observe(p,{attributes:true,attributeFilter:['class']});
+  });
+  /* También cuando el propio nav se repinta (el router podría volver a marcar otra pestaña) */
+  var nav=document.querySelector('nav.bar');
+  if(nav){
+    new MutationObserver(function(){
+      var pg=document.querySelector('.pg.on');
+      if(pg&&PADRE[pg.id]) requestAnimationFrame(function(){corregirTab(pg)});
+    }).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
+  }
+  window.addEventListener('hashchange',alCambiar);
+  alCambiar();
+})();
+
+/* ====
+   MOTION V4 · MOMENTOS EMOCIONALES (anim_v4.js)
+   Cargar DESPUÉS de app.js, anim_nuevo.js y anim_v3.js.
+   No lee ni escribe claves rutina_*: solo observa el DOM. Guarda dos
+   marcas propias en sessionStorage (mv4_done_sig, mv4_racha).
+   ==== */
+(function(){
+'use strict';
+var D=document,H=D.documentElement;
+var RM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+function full(){return H.getAttribute('data-anim')==='full'&&!RM.matches}
+function q(s,r){return (r||D).querySelector(s)}
+function qa(s,r){return Array.prototype.slice.call((r||D).querySelectorAll(s))}
+function raf(f){return requestAnimationFrame(f)}
+function mk(tag,cls){var e=D.createElement(tag);e.className=cls;e.setAttribute('aria-hidden','true');return e}
+function num(t){var m=/(\d+)/.exec(t||'');return m?+m[1]:NaN}
+function onPage(id){var p=D.getElementById(id);return !!(p&&p.classList.contains('on'))}
+function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,String(v))}catch(e){return null}}
+
+/* reinicia una animación de clase (quitar, reflow, poner) */
+function kick(el,cls,ms){
+  if(!el)return;
+  el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);
+  var key='_mv4k_'+cls;clearTimeout(el[key]);
+  el[key]=setTimeout(function(){el.classList.remove(cls)},ms||500);
+}
+/* lite / reducido: solo fundido corto */
+function fade(el){kick(el,'mv4-f',160)}
+/* tope temporal de partículas (chispas V2.5 y ráfaga de la app) */
+function cap(n,ms){H.setAttribute('data-mv4-cap',n);clearTimeout(cap._t);
+  cap._t=setTimeout(function(){H.removeAttribute('data-mv4-cap')},ms)}
+
+var routeAt=Date.now();
+addEventListener('hashchange',function(){routeAt=Date.now();var d=D.getElementById('dash');if(d)d._mv4e=0});
+
+/* count-up propio: solo se usa si anim_nuevo.js no está (respeta el texto final) */
+function countUp(el,dur){
+  var txt=el.textContent,m=/^(\d+)([\s\S]*)$/.exec(txt);if(!m||!+m[1])return;
+  var target=+m[1],suf=m[2],t0=0;el.textContent='0'+suf;
+  function step(ts){if(!el.isConnected)return;if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur);
+    el.textContent=Math.round(target*(1-Math.pow(1-k,4)))+suf;if(k<1)raf(step);else el.textContent=txt}
+  raf(step);
+}
+
+/* ====
+   1 · SESIÓN COMPLETADA
+   Coreografía (máx. 6 a la vez):
+   0–380 ms tarjeta (V2.5) · 300–940 cifras prenden (V2.5) + 2 chispas
+   380 anillo entra · 420–1320 anillo se cierra · 1000–2580 tres brasas suben
+   1100–1460 ✓ se dibuja · 2000–2780 el anillo se funde y se retira.
+   ==== */
+function celebrate(card){
+  if(!card)return;
+  if(!full())return;   /* en lite la tarjeta ya entra con su propio fundido */
+  cap(2,1700);
+  /* anillo: progreso = series hechas / totales (primer dato de .dcstats) */
+  var p=1,first=q('.dcstats b',card);
+  if(first){var m=/(\d+)\s*\/\s*(\d+)/.exec(first.textContent);if(m&&+m[2]>0)p=Math.min(1,m[1]/m[2])}
+  var C=2*Math.PI*18;
+  var ring=mk('span','mv4-ring');
+  ring.style.setProperty('--mv4-c',C.toFixed(2));
+  ring.style.setProperty('--mv4-to',(C*(1-p)).toFixed(2));
+  ring.innerHTML='<svg viewBox="0 0 44 44"><defs><linearGradient id="mv4rg" x1="0" y1="0" x2="1" y2="1">'
+    +'<stop offset="0" stop-color="#FFD23F"/><stop offset=".5" stop-color="#FF8A1F"/><stop offset="1" stop-color="#FF3B2F"/>'
+    +'</linearGradient></defs><circle class="t" cx="22" cy="22" r="18"/>'
+    +'<circle class="p" cx="22" cy="22" r="18" transform="rotate(-90 22 22)"/>'
+    +'<path class="k" d="M15 22.5l4.6 4.6L29.5 17"/></svg>';
+  card.appendChild(ring);
+  /* brasas por detrás del contenido */
+  var em=mk('span','mv4-embers');
+  [['22%','0ms','-10px'],['52%','140ms','8px'],['78%','280ms','-6px']].forEach(function(a){
+    var i=D.createElement('i');i.style.setProperty('--x',a[0]);i.style.setProperty('--d',a[1]);i.style.setProperty('--dx',a[2]);em.appendChild(i)});
+  card.insertBefore(em,card.firstChild);
+  setTimeout(function(){[ring,em].forEach(function(n){if(n.parentNode)n.parentNode.removeChild(n)})},2900);
+  /* cifras: si anim_nuevo.js no vigila Hoy, contamos aquí */
+  var box=D.getElementById('hoybox');
+  if(!(box&&box._mvWatch))qa('.dcstats b',card).slice(0,3).forEach(function(b,i){setTimeout(function(){countUp(b,520)},120+i*70)});
+}
+function doneSig(card){
+  var t=q('.h2tt',card),s=q('.dcstats',card);
+  return new Date().toDateString()+'|'+(t?t.textContent:'')+'|'+(s?s.children.length:0);
+}
+function scanDone(){
+  if(!onPage('hoy'))return;
+  var card=q('#hoybox .donecard');if(!card)return;
+  var sig=doneSig(card);if(sig===ss('mv4_done_sig'))return;
+  ss('mv4_done_sig',sig);
+  setTimeout(function(){celebrate(card)},Date.now()-routeAt<420?280:60);
+}
+
+/* ====
+   2 · RACHA: el chip se enciende si el número sube (y la píldora de hoy bota)
+   ==== */
+function scanStreak(){
+  if(!onPage('hoy'))return;
+  var box=D.getElementById('hoybox');if(!box)return;
+  var chip=q('.chip.g',box),prev=ss('mv4_racha');
+  if(!chip){if(q('.h2top',box))ss('mv4_racha',0);return}  /* plan configurado, racha 0 */
+  var n=num(chip.textContent);if(isNaN(n))return;
+  ss('mv4_racha',n);
+  if(prev===null||!(n>+prev))return;                       /* primera vista de la sesión: sin animación */
+  setTimeout(function(){igniteStreak(chip)},Date.now()-routeAt<420?320:80);
+}
+function igniteStreak(chip){
+  if(!chip)return;
+  if(!full()){fade(chip);return}
+  kick(chip,'mv4-lit',900);
+  var dbx=q('#hoybox .dp.ptoday.pdone .dbx');if(dbx)kick(dbx,'mv-pop',560);   /* clase existente de V2 */
+}
+/* insignias de la barra inferior (.mv3-badge las crea anim_v3.js) */
+function bumpBadge(b){
+  if(!full()){fade(b);return}
+  var nx=b.classList.contains('mv4-b1')?'mv4-b2':'mv4-b1';
+  b.classList.remove('mv4-b1','mv4-b2');b.classList.add(nx);
+}
+function scanBadges(){
+  qa('nav.bar .mv3-badge').forEach(function(b){
+    var n=num(b.textContent);
+    if(b._mv4n!==undefined&&!isNaN(n)&&n>b._mv4n)bumpBadge(b);
+    b._mv4n=isNaN(n)?b._mv4n:n;
+  });
+}
+
+/* ====
+   3 · TEMPORIZADOR
+   ==== */
+function secs(t){var m=/(\d+):(\d\d)/.exec(t);if(m)return (+m[1])*60+(+m[2]);return /^\d+$/.test(t)?+t:NaN}
+function setupClock(){
+  var clock=D.getElementById('clock'),ctm=D.getElementById('ctm');
+  if(!clock||!ctm||clock._mv4)return;clock._mv4=1;
+  var ctr=q('.ctr',clock),cdr=mk('span','mv4-cdr'),fl=mk('span','mv4-fl');
+  clock.insertBefore(cdr,ctr);clock.insertBefore(fl,ctr);        /* debajo de las cifras */
+  var last='';
+  new MutationObserver(function(){
+    var t=ctm.textContent.trim();if(t===last)return;last=t;
+    if(!onPage('reloj')||!full())return;
+    var s=secs(t);if(s>=1&&s<=3)kick(cdr,'mv4-on',620);
+  }).observe(ctm,{childList:true,characterData:true,subtree:true});
+  new MutationObserver(function(){
+    if(clock.getAttribute('data-k')==='done'){if(clock._mv4d)return;clock._mv4d=1;endFx(clock,ctr,fl)}
+    else clock._mv4d=0;
+  }).observe(clock,{attributes:true,attributeFilter:['data-k']});
+}
+function endFx(clock,ctr,fl){
+  if(!onPage('reloj')){pillEnd();return}
+  if(!full()){fade(ctr);return}
+  cap(3,900);                       /* V2.5 lanza 8 chispas: se quedan en 3 */
+  kick(fl,'mv4-on',500);
+  kick(ctr,'mv4-shake',380);
+}
+function setupPill(){
+  var tp=D.getElementById('tpill');if(!tp||tp._mv4)return;tp._mv4=1;
+  var last='';
+  new MutationObserver(function(){
+    var tt=q('.tt',tp);if(!tt||onPage('reloj')||!full())return;
+    var t=tt.textContent.trim();if(t===last)return;last=t;
+    var s=secs(t);if(s>=1&&s<=3)kick(tt,'mv4-tick',340);
+  }).observe(tp,{childList:true,characterData:true,subtree:true});
+  new MutationObserver(function(){
+    if(tp.getAttribute('data-k')==='done'){if(!tp._mv4d){tp._mv4d=1;if(!onPage('reloj'))pillEnd()}}else tp._mv4d=0;
+  }).observe(tp,{attributes:true,attributeFilter:['data-k']});
+}
+function pillEnd(){var tt=q('#tpill .tt');if(!tt)return;if(!full()){fade(tt);return}kick(tt,'mv4-tpop',560)}
+
+/* ====
+   4 · SERIE HECHA: ✓ con trazo junto al chip marcado
+   Captura: corre antes que el onclick de la app → el tope de partículas
+   ya está puesto cuando la app lanza su ráfaga.
+   ==== */
+function checkAt(chip){
+  if(!chip||!full())return;
+  chip.classList.add('mv4-ckon');
+  var r=chip.getBoundingClientRect();if(!r.width)return;
+  var ck=mk('span','mv4-ck');
+  ck.style.transform='translate('+Math.round(r.right-22)+'px,'+Math.round(r.top+r.height/2)+'px)';
+  ck.innerHTML='<svg viewBox="0 0 20 20"><path d="M4 10.5l4 4L16 6.5"/></svg>';
+  D.body.appendChild(ck);
+  setTimeout(function(){if(ck.parentNode)ck.parentNode.removeChild(ck)},900);
+}
+D.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest&&e.target.closest('.exlog .done');
+  if(!b||b.tagName!=='BUTTON'||!full())return;
+  cap(2,900);
+  raf(function(){raf(function(){checkAt(q('.pg.on .exlog .dchip.pop'))})});
+},true);
+
+/* ====
+   5 · ESTADOS VACÍOS
+   ==== */
+function scanDash(){
+  var d=D.getElementById('dash');if(!d)return;
+  var rc=q('.ringc',d),zero=false;
+  if(rc){
+    var b=q('b',rc);zero=!!b&&num(b.textContent)===0;
+    rc.classList.toggle('mv4-zero',zero);
+    var orb=q('.mv4-orb',rc);
+    if(zero&&!orb)rc.appendChild(mk('span','mv4-orb'));
+    if(!zero&&orb)orb.parentNode.removeChild(orb);
+  }
+  var wk=q('.wk',d);
+  if(wk){var all=wk.children.length>0;
+    for(var i=0;i<wk.children.length;i++){var c=wk.children[i];if(!(c.classList.contains('empty')||c.classList.contains('fut'))){all=false;break}}
+    wk.classList.toggle('mv4-wkempty',all)}
+  /* textos del anillo vacío: una vez por visita */
+  var pg=d.closest('.pg');
+  if(zero&&rc&&pg&&pg.classList.contains('on')&&!d._mv4e){
+    d._mv4e=1;
+    qa('b,span:not(.mv4-orb)',q(':scope>div',rc)||rc).slice(0,2).forEach(function(t,i){
+      if(full()){t.style.setProperty('--i',i);kick(t,'mv4-in',900)}else fade(t)});
+  }
+}
+var nores=0;
+D.addEventListener('input',function(e){
+  var s=e.target;if(!s||!s.matches||!s.matches('#exindex .search'))return;
+  raf(function(){
+    var vis=qa('#exindex .row.ex').filter(function(r){return r.getClientRects().length>0}).length;
+    if(s.value.trim()&&vis===0){
+      if(nores)return;nores=1;
+      if(full())kick(s,'mv4-nudge',380);
+      /* si la app muestra un aviso de «sin resultados», se anima ese texto (no se crea ninguno) */
+      var msg=qa('#exindex p,#exindex .muted,#exindex [role=status]').filter(function(x){
+        return x.getClientRects().length&&/sin resultados|no hay|ning[uú]n|no se encontr/i.test(x.textContent)})[0];
+      if(msg){if(full())kick(msg,'mv4-msg',420);else fade(msg)}
+    }else nores=0;
+  });
+});
+
+/* ====
+   ARRANQUE Y OBSERVADORES
+   ==== */
+function debounce(fn){var p=0;return function(){if(p)return;p=1;raf(function(){p=0;fn()})}}
+function boot(){
+  var hb=D.getElementById('hoybox');
+  if(hb)new MutationObserver(debounce(function(){scanDone();scanStreak()})).observe(hb,{childList:true});
+  var nav=q('nav.bar');
+  if(nav)new MutationObserver(debounce(scanBadges)).observe(nav,{childList:true,subtree:true,characterData:true});
+  var dash=D.getElementById('dash');
+  if(dash)new MutationObserver(debounce(scanDash)).observe(dash,{childList:true,subtree:true});
+  setupClock();setupPill();scanBadges();
+  addEventListener('hashchange',function(){setTimeout(function(){scanDone();scanStreak();scanDash()},60)});
+  setTimeout(function(){scanDone();scanStreak();scanDash()},150);
+}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
+
+/* ====
+   PRUEBAS EN CONSOLA: window.MV4
+   ==== */
+window.MV4={
+  done:function(){var c=q('#hoybox .donecard');if(!c)return 'No hay .donecard en Hoy';celebrate(c)},
+  replayDone:function(){try{sessionStorage.removeItem('mv4_done_sig')}catch(e){}scanDone()},
+  streak:function(){igniteStreak(q('#hoybox .chip.g'))},
+  badge:function(){var b=q('nav.bar .mv3-badge');if(b)bumpBadge(b);return !!b},
+  tick:function(){var c=q('#clock .mv4-cdr');if(c&&full())kick(c,'mv4-on',620)},
+  end:function(){var c=D.getElementById('clock');if(c)endFx(c,q('.ctr',c),q('.mv4-fl',c))},
+  pillEnd:pillEnd,
+  check:function(el){checkAt(el||q('.pg.on .exlog .dchip'))},
+  zero:function(){var rc=q('#dash .ringc'),wk=q('#dash .wk');
+    if(rc){rc.classList.add('mv4-zero');if(!q('.mv4-orb',rc))rc.appendChild(mk('span','mv4-orb'))}
+    if(wk)wk.classList.add('mv4-wkempty')},
+  dash:scanDash
+};
+})();
+
+/* chapas_v5.js · marca la fila de HOY (Lun..Dom) y los avisos «!». Sin dependencias ni claves rutina_*. */
+(function(){'use strict';
+var D=document,raf=window.requestAnimationFrame||function(f){return setTimeout(f,16)};
+var DAYS=['dom','lun','mar','mie','jue','vie','sab'];
+function key(t){t=(t||'').trim().toLowerCase();if(t.normalize)t=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'');return t.replace(/[^a-z]/g,'').slice(0,3)}
+function scan(){
+  var hoy=DAYS[new Date().getDay()],nums=D.querySelectorAll('.grp .row .num');
+  for(var i=0;i<nums.length;i++){
+    var n=nums[i],raw=n.textContent.trim(),k=key(raw),row=n.closest('.row');
+    var isDay=raw.length<=4&&DAYS.indexOf(k)>-1;
+    if(isDay){
+      if(!n.hasAttribute('data-v5d'))n.setAttribute('data-v5d','');
+      if(row&&!row.closest('#weekbox'))row.classList.toggle('today',k===hoy); /* #weekbox: la app ya pone .today */
+    }else if(n.hasAttribute('data-v5d'))n.removeAttribute('data-v5d');
+  }
+  var cis=D.querySelectorAll('.callout .ci');
+  for(var j=0;j<cis.length;j++){
+    var c=cis[j].closest('.callout');if(!c)continue;
+    if(cis[j].textContent.trim()==='!')c.setAttribute('data-v5','warn');else c.removeAttribute('data-v5');
+  }
+}
+var p=0;function later(){if(p)return;p=1;raf(function(){p=0;scan()})}
+function boot(){
+  scan();
+  ['weekbox','dash','hoybox'].forEach(function(id){var el=D.getElementById(id);
+    if(el&&window.MutationObserver)new MutationObserver(later).observe(el,{childList:true,subtree:true})});
+  addEventListener('hashchange',function(){setTimeout(later,60)});
+  D.addEventListener('visibilitychange',function(){if(!D.hidden)later()}); /* cambia de día con la app abierta */
+}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+/* tablas_v5.js · marca tablas y copia la última cabecera a data-lab (no cambia textos) */
+(function(){
+  var CARD='#p12,#d1,#d2,#d3,#d4,#d5,#expres';
+  function each(l,f){Array.prototype.forEach.call(l||[],f)}
+  function run(){
+    each(document.querySelectorAll('.tbl'),function(w){
+      var t=w.querySelector('table');
+      if(!t||w.hasAttribute('data-tv5'))return;
+      w.setAttribute('data-tv5','');
+      var hr=t.tHead&&t.tHead.rows[0],
+          n=hr?hr.cells.length:(t.rows[0]?t.rows[0].cells.length:0);
+      if(n>3){
+        w.classList.add('tw');
+        w.style.setProperty('--cols',n);
+        if(!w.hasAttribute('tabindex'))w.setAttribute('tabindex','0');
+        return;
+      }
+      if(!w.closest(CARD))return;
+      w.classList.add('tc','tc'+n);
+      var lab=hr?hr.cells[n-1].textContent.trim():'';
+      if(!lab)return;
+      each(t.tBodies,function(b){
+        each(b.rows,function(r){
+          var c=r.cells[r.cells.length-1];
+          if(c)c.setAttribute('data-lab',lab);
+        });
+      });
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+
+;(function(){
+'use strict';
+/* MV5 · Hoy: botón inteligente + progreso · Ejercicio: pastilla de serie */
+var K_LOG='rutina_log_v1',root=document.documentElement;
+function full(){return root.getAttribute('data-anim')==='full'&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)}
+function p2(n){return (n<10?'0':'')+n}
+function today(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function readLog(){try{var o=JSON.parse(localStorage.getItem(K_LOG)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
+function doneSets(log,id,dt,total){var e=log.ex&&log.ex[id]&&log.ex[id][dt];if(!e||!Array.isArray(e.s))return 0;
+  var n=0,m=Math.min(total,e.s.length);for(var i=0;i<m;i++)if(e.s[i])n++;return n}
+function setsOf(t){var m=/(\d+)\s*[×x]/.exec(t||'');return m?+m[1]:3}
+function sessionExercises(sid){var pg=sid&&document.getElementById(sid);if(!pg)return [];var seen={},out=[];
+  [].forEach.call(pg.querySelectorAll('.grp a.row[href^="#ex"]'),function(a){var h=a.getAttribute('href').slice(1);
+    if(seen[h]||!document.getElementById(h))return;seen[h]=1;
+    var b=a.querySelector('.tx b'),r=a.querySelector('.r');
+    out.push({id:h,name:b?b.textContent.trim():h,sets:setsOf(r&&r.textContent)})});
+  return out}
+
+/* ---- 1 · HOY ---- */
+var lastKey='';
+function applyHoy(){var box=document.getElementById('hoybox');if(!box)return;
+  [].forEach.call(box.querySelectorAll('[data-mv5="ses"]'),function(n){n.remove()});
+  var cta=box.querySelector('.hero2:not(.donecard) .h2act a.cta');if(!cta)return;
+  var orig=cta.getAttribute('data-mv5-t')||cta.textContent.trim();
+  if(orig!=='Empezar')return;                       /* «Ver sesión»: no se toca */
+  var oh=cta.getAttribute('data-mv5-h')||cta.getAttribute('href')||'';
+  function restore(){if(cta.hasAttribute('data-mv5-t')){cta.textContent=orig;cta.setAttribute('href',oh);
+    cta.removeAttribute('data-mv5-t');cta.removeAttribute('data-mv5-h')}}
+  var sid=oh.replace(/^#/,''),exs=sessionExercises(sid);if(!exs.length){restore();return}
+  var log=readLog(),dt=today(),T=0,D=0,exDone=0,first=null;
+  exs.forEach(function(x){x.done=doneSets(log,x.id,dt,x.sets);T+=x.sets;D+=x.done;
+    if(x.done>=x.sets)exDone++;else if(!first)first=x});
+  if(!D||D>=T||!first){restore();return}            /* sin series o sesión completa */
+  cta.setAttribute('data-mv5-t',orig);cta.setAttribute('data-mv5-h',oh);
+  cta.textContent='Continuar';cta.setAttribute('href','#'+first.id);
+  var w=document.createElement('div');w.className='mv5-ses';w.setAttribute('data-mv5','ses');
+  var key=sid+':'+D;if(key===lastKey)w.classList.add('mv5-still');lastKey=key;
+  var nx=document.createElement('p');nx.className='mv5-next';
+  var nb=document.createElement('b');nb.textContent=first.name;nx.appendChild(nb);
+  nx.appendChild(document.createTextNode(' · serie '+(first.done+1)+' de '+first.sets));
+  var bar=document.createElement('div');bar.className='mv5-bar';
+  bar.setAttribute('role','progressbar');bar.setAttribute('aria-label','Progreso de la sesión');
+  bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax',String(T));bar.setAttribute('aria-valuenow',String(D));
+  bar.setAttribute('aria-valuetext',exDone+' de '+exs.length+' ejercicios, '+D+' de '+T+' series');
+  exs.forEach(function(x,k){var s=document.createElement('span');s.className='mv5-seg';s.style.flexGrow=x.sets;
+    var f=document.createElement('i');f.style.transform='scaleX('+(x.done/x.sets)+')';f.style.setProperty('--k',k);
+    s.appendChild(f);bar.appendChild(s)});
+  var cap=document.createElement('div');cap.className='mv5-cap';cap.setAttribute('aria-hidden','true');
+  cap.textContent=exDone+'/'+exs.length+' ejercicios';
+  w.appendChild(nx);w.appendChild(bar);w.appendChild(cap);
+  var act=cta.closest('.h2act');act.parentNode.insertBefore(w,act.nextSibling)}
+var hoyMO=new MutationObserver(runHoy);
+function watchHoy(){var hoy=document.getElementById('hoy'),box=document.getElementById('hoybox');
+  if(hoy)hoyMO.observe(hoy,{childList:true});if(box)hoyMO.observe(box,{childList:true})}
+function runHoy(){hoyMO.disconnect();try{applyHoy()}catch(e){}watchHoy()}
+
+/* ---- 3 · PASTILLA DE SERIE ---- */
+var pill=null,curPg=null,curLc=null,io=null,pmo=null,rafId=0;
+function mkPill(){if(pill)return pill;pill=document.createElement('button');pill.type='button';pill.className='mv5-pill';
+  pill.setAttribute('data-mv5','pill');pill.setAttribute('aria-hidden','true');pill.tabIndex=-1;
+  pill.innerHTML='<span class="mv5-pt"></span><span class="mv5-dots" aria-hidden="true"></span>';
+  pill.addEventListener('click',goLog);document.body.appendChild(pill);return pill}
+function setShown(v){mkPill();pill.classList.toggle('mv5-on',v);pill.setAttribute('aria-hidden',v?'false':'true');
+  pill.tabIndex=v?0:-1;if(!v&&document.activeElement===pill)pill.blur()}
+function topOff(){var b=document.querySelector('.v4b-bar'),h=b&&b.offsetHeight;
+  if(!h)h=parseFloat(getComputedStyle(root).getPropertyValue('--v4b-bar-h'))||52;return h+8}
+function goLog(){if(!curLc)return;var y=curLc.getBoundingClientRect().top+window.pageYOffset-topOff()-4;
+  try{window.scrollTo({top:Math.max(0,y),behavior:full()?'smooth':'auto'})}catch(e){window.scrollTo(0,Math.max(0,y))}
+  var d=curLc.querySelector('.done:not([disabled])');if(d){try{d.focus({preventScroll:true})}catch(e){}}}
+function updPill(){if(!curPg||!curLc)return;mkPill();
+  var lb=curLc.querySelector('.lh b'),t=lb?lb.textContent.trim():'',m=/(\d+)\s*de\s*(\d+)/i.exec(t);
+  var N=m?+m[2]:setsOf((curPg.querySelector('.tiles b')||{}).textContent);
+  var nm=curPg.querySelector('.exhead .cname');nm=nm?nm.textContent.trim():(curPg.getAttribute('data-title')||'');
+  var txt=(t?t+' · ':'')+nm,done=doneSets(readLog(),curPg.id,today(),N);
+  var pt=pill.querySelector('.mv5-pt');if(pt.textContent!==txt)pt.textContent=txt;
+  var dots=pill.querySelector('.mv5-dots'),n=Math.min(N,10),i;
+  if(dots.children.length!==n){dots.innerHTML='';for(i=0;i<n;i++)dots.appendChild(document.createElement('i'))}
+  for(i=0;i<n;i++)dots.children[i].classList.toggle('on',i<done);
+  pill.setAttribute('aria-label','Volver al registro: '+txt+'. '+done+' de '+N+' series hechas')}
+function onIO(es){var e=es[es.length-1];
+  var out=!e.isIntersecting&&e.boundingClientRect.bottom<=topOff()&&curPg&&curPg.classList.contains('on');
+  if(out)updPill();setShown(!!out)}
+function relink(){rafId=0;if(!curPg)return;var lc=curPg.querySelector('.logc');
+  if(lc!==curLc){if(io){io.disconnect();io=null}curLc=lc;setShown(false);
+  }
+  updPill();checkPill()}
+function checkPill(){if(!curPg||!curLc||!curPg.classList.contains('on')){setShown(false);return}
+  var lh=curLc.querySelector('.lh')||curLc,out=lh.getBoundingClientRect().bottom<=topOff();
+  if(out)updPill();setShown(out)}
+var scrTick=0;
+function onScroll(){if(scrTick)return;scrTick=requestAnimationFrame(function(){scrTick=0;checkPill()})}
+function sched(){if(!rafId)rafId=requestAnimationFrame(relink)}
+function bindEx(){var pg=document.querySelector('.pg.ex.on');if(pg===curPg){sched();return}
+  if(pmo){pmo.disconnect();pmo=null}if(io){io.disconnect();io=null}
+  curLc=null;curPg=pg;setShown(false);if(!pg)return;
+  pmo=new MutationObserver(sched);pmo.observe(pg,{childList:true,subtree:true,characterData:true});sched()}
+
+/* ---- arranque ---- */
+window.addEventListener('scroll',onScroll,{passive:true});
+function init(){mkPill();runHoy();bindEx()}
+window.addEventListener('hashchange',function(){setTimeout(bindEx,0)});
+window.addEventListener('storage',function(e){if(!e.key||/^rutina_/.test(e.key)){runHoy();sched()}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){runHoy();sched()}});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+;(function(){
+'use strict';
+/* MV5-B · Tu semana + progreso por ejercicio (#dash), pastilla del domingo (#hoybox), OLED, filtros */
+var D=document,root=D.documentElement;
+var MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function jp(k){try{var o=JSON.parse(localStorage.getItem(k)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}}
+function p2(n){return (n<10?'0':'')+n}
+function iso(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function isNum(v){return typeof v==='number'&&isFinite(v)}
+function nf(n){return String(Math.round(n*10)/10).replace('.',',')}
+
+/* ---- 1 · TU SEMANA ---- */
+function weekDates(){var t=new Date(),y=t.getFullYear(),m=t.getMonth(),d=t.getDate()-((t.getDay()+6)%7),a=[];
+  for(var i=0;i<7;i++)a.push(new Date(y,m,d+i));return a}
+function planned(p){return p.level==1?3:(p.days==4?4:5)}
+function weekStats(){var log=jp('rutina_log_v1'),ses=jp('rutina_ses_v1'),prof=jp('rutina_prof_v1'),
+  done=log.done||{},ex=log.ex||{},rc=ses.rc||{},ds=weekDates(),st={pl:planned(prof),ses:0,sets:0,rec:0,rirs:[],day:[],ds:ds};
+  ds.forEach(function(dt){var k=iso(dt),n=0;
+    if(done[k]&&done[k].d&&done[k].d!=='mov')st.ses++;
+    st.rec+=(+rc[k]||0);
+    for(var id in ex){var e=ex[id]&&ex[id][k];if(!e)continue;
+      if(Array.isArray(e.s))e.s.forEach(function(v){if(v)n++});
+      if(isNum(e.r))st.rirs.push(e.r)}
+    st.sets+=n;st.day.push(n)});
+  return st}
+function rangeTxt(ds){var a=ds[0],b=ds[6];
+  return a.getMonth()===b.getMonth()?a.getDate()+'–'+b.getDate()+' '+MES[b.getMonth()]:a.getDate()+' '+MES[a.getMonth()]+' – '+b.getDate()+' '+MES[b.getMonth()]}
+function barsHtml(day,ghost){var L=['L','M','X','J','V','S','D'],mx=Math.max.apply(null,day.concat([1])),ti=(new Date().getDay()+6)%7,h='';
+  var G=[.35,.6,.25,.8,.5,.7,.3];
+  for(var i=0;i<7;i++){var v=ghost?G[i]:day[i]/mx;
+    h+='<div class="'+(i===ti?'t':'')+'"><i'+(!ghost&&!day[i]?' class="z"':'')+' style="transform:scaleY('+v.toFixed(3)+');--k:'+i+'"></i><span>'+L[i]+'</span></div>'}
+  return '<div class="mv5-bars" aria-hidden="true">'+h+'</div>'}
+function weekCard(st){var w=D.createElement('section');w.className='mv5-wk';w.setAttribute('data-mv5','wk');w.setAttribute('aria-label','Tu semana');
+  var empty=!st.ses&&!st.sets&&!st.rec,head='<div class="mv5-wkh"><b>Tu semana</b><span>'+rangeTxt(st.ds)+'</span></div>';
+  if(empty){w.classList.add('mv5-ghost');
+    w.innerHTML=head+'<div class="mv5-wkg" aria-hidden="true"><div><b>0</b><span>sesiones</span></div><div><b>0</b><span>series</span></div><div><b>0</b><span>récords</span></div><div><b>0</b><span>esfuerzo</span></div></div>'
+      +barsHtml(null,true)+'<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="2,24 18,18 34,21 50,12 66,15 82,8 98,10"/></svg>'
+      +'<p class="mv5-tip">Aquí verás tu semana</p>';return w}
+  var n=st.rirs.length,avg=n?st.rirs.reduce(function(a,b){return a+b},0)/n:null,mn=n?Math.min.apply(null,st.rirs):null;
+  var lvl=avg===null?0:Math.max(1,Math.min(5,5-Math.round(avg))),dots='';
+  for(var i=0;i<5;i++)dots+='<i class="'+(i<lvl?'on':'')+'"></i>';
+  var tip=(n&&mn>=3&&st.ses>=st.pl)?'Todo en RIR 3 o más: puedes subir la dificultad':(avg!==null&&avg<=1)?'Baja una serie o descarga':'Mantén el ritmo';
+  w.innerHTML=head+'<div class="mv5-wkg">'
+    +'<div><b>'+st.ses+'/'+st.pl+'</b><span>sesiones</span></div>'
+    +'<div><b>'+st.sets+'</b><span>series</span></div>'
+    +'<div><b>'+st.rec+'</b><span>'+(st.rec===1?'récord':'récords')+'</span></div>'
+    +'<div><span class="mv5-d5" role="img" aria-label="'+(avg===null?'Sin datos de esfuerzo':'Esfuerzo medio: RIR '+nf(avg))+'">'+dots+'</span><span>esfuerzo</span></div>'
+    +'</div>'+barsHtml(st.day,false)+'<p class="mv5-tip" role="status">'+esc(tip)+'</p>';
+  return w}
+
+/* ---- 2 · PROGRESO POR EJERCICIO ---- */
+function exProgress(){var ex=jp('rutina_log_v1').ex||{},out=[];
+  for(var id in ex){var E=ex[id]||{};
+    var days=Object.keys(E).filter(function(k){var e=E[k];return e&&Array.isArray(e.s)&&e.s.some(Boolean)}).sort();
+    if(days.length<2)continue;
+    var kd=days.filter(function(k){var w=E[k].w;return Array.isArray(w)&&w.some(function(x){return x>0})}),kg=kd.length>=2,use=kg?kd:days;
+    var vals=use.map(function(k){var a=(kg?E[k].w:E[k].s)||[];return Math.max.apply(null,a.filter(isNum).concat([0]))});
+    var pg=D.getElementById(id),last=vals[vals.length-1],prev=Math.max.apply(null,vals.slice(0,-1));
+    out.push({id:id,name:((pg&&pg.getAttribute('data-title'))||id).replace(/^(Nivel \d|Apoyo|Barra|Nuevo) · /,''),last:use[use.length-1],vals:vals.slice(-10),kg:kg,v:last,rec:last>0&&last>=prev})}
+  out.sort(function(a,b){return a.last<b.last?1:a.last>b.last?-1:0});return out.slice(0,8)}
+function spark(v){var mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),rg=(mx-mn)||1,n=v.length;
+  var p=v.map(function(x,i){return [(n<2?50:4+i*92/(n-1)).toFixed(1),(24-(x-mn)/rg*18).toFixed(1)]});
+  return '<svg class="mv5-sp" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="'
+    +p.map(function(q){return q.join(',')}).join(' ')+'"/><circle cx="'+p[n-1][0]+'" cy="'+p[n-1][1]+'" r="2.6"/></svg>'}
+var pexOpen=false;
+function exBox(list){var d=D.createElement('details');d.className='mv5-pex';d.setAttribute('data-mv5','pex');if(pexOpen)d.open=true;
+  var h='<summary>Tu progreso por ejercicio</summary>';
+  if(!list.length)h+='<p class="mv5-pempty">Registra un ejercicio en dos días distintos para ver su evolución.</p>';
+  list.forEach(function(x){var val=nf(x.v)+(x.kg?' kg':'');
+    h+='<a class="mv5-pe" href="#'+esc(x.id)+'" aria-label="'+esc(x.name)+', último '+val+(x.rec?', récord':'')+'"><span><b>'+esc(x.name)+'</b><small>'+val+'</small></span>'
+      +spark(x.vals)+(x.rec?'<span class="mv5-rec">Récord</span>':'<span class="mv5-nr"></span>')+'</a>'});
+  d.innerHTML=h;d.addEventListener('toggle',function(){pexOpen=d.open});return d}
+
+var lastSig='',dashMO=new MutationObserver(runDash);
+function applyDash(){var dash=D.getElementById('dash');if(!dash)return;
+  [].forEach.call(dash.querySelectorAll(':scope>[data-mv5]'),function(n){n.remove()});
+  var st=weekStats(),list=exProgress(),card=weekCard(st),box=exBox(list);
+  var sig=JSON.stringify([st.ses,st.sets,st.rec,st.rirs.length,list.length]);
+  if(sig===lastSig){card.classList.add('mv5-still');box.classList.add('mv5-still')}lastSig=sig;
+  dash.insertBefore(box,dash.firstChild);dash.insertBefore(card,box)}
+function runDash(){dashMO.disconnect();try{applyDash()}catch(e){}var d=D.getElementById('dash');if(d)dashMO.observe(d,{childList:true})}
+
+/* ---- 1b · PASTILLA DEL DOMINGO EN HOY ---- */
+var sunMO=new MutationObserver(runSun);
+function applySun(){var box=D.getElementById('hoybox');if(!box)return;
+  [].forEach.call(box.querySelectorAll('[data-mv5="wkpills"],[data-mv5="wkpill"]'),function(n){n.remove()});
+  if(new Date().getDay()!==0||!box.querySelector('.hero2'))return;
+  var a=D.createElement('a');a.className='hpill tn';a.href='#registro';a.setAttribute('data-mv5','wkpill');
+  a.innerHTML='<i class="dot"></i>Tu resumen de la semana';
+  var hp=box.querySelector('.hpills');
+  if(hp)hp.appendChild(a);
+  else{hp=D.createElement('div');hp.className='hpills';hp.setAttribute('data-mv5','wkpills');hp.appendChild(a);box.insertBefore(hp,box.firstChild)}}
+function runSun(){sunMO.disconnect();try{applySun()}catch(e){}var b=D.getElementById('hoybox');if(b)sunMO.observe(b,{childList:true})}
+
+/* ---- 3 · MODO OLED ---- */
+function prefOled(){return !!jp('rutina_prof_v1').oled}
+function applyOled(v){root.classList.toggle('oled',!!v)}
+applyOled(prefOled());
+function injectOled(){if(D.querySelector('input[data-pref="oled"]'))return;
+  var sl=D.querySelector('#ajustes .setlist');if(!sl)return;
+  var au=sl.querySelector('input[data-pref="auto"]'),ref=au&&au.closest('label.sw');
+  var l=D.createElement('label');l.className='sw';
+  l.innerHTML="<span class='tx'><b>Modo OLED</b><span class='s'>Fondo más oscuro para ahorrar batería</span></span><input type='checkbox' data-pref='oled'><i></i>";
+  if(ref&&ref.parentNode===sl)sl.insertBefore(l,ref.nextSibling);else sl.appendChild(l);
+  l.querySelector('input').checked=prefOled()}
+D.addEventListener('change',function(e){var t=e.target;if(t&&t.matches&&t.matches('input[data-pref="oled"]'))applyOled(t.checked)});
+
+/* ---- 4 · FILTROS DE EJERCICIOS ---- */
+var CATS=['Nivel 1','Nivel 2','Nivel 3','Apoyo','Barra','Nuevo'],fC='',fM='';
+var MATS=[['Suelo',/suelo/i],['Silla',/silla/i],['Pared',/pared/i],['Mochila o garrafas',/mochila|garrafas/i],['Botellas',/botellas/i],['Toalla o tapete',/toalla|tapete/i],['Sin material',/sin material/i]];
+function matKeys(m){var o=[];MATS.forEach(function(x){if(x[1].test(m))o.push(x[0])});return o}
+function group(lbl,g,vals){var d=D.createElement('div');d.className='mv5-chips';d.setAttribute('role','group');d.setAttribute('aria-label',lbl);d.setAttribute('data-g',g);
+  vals.forEach(function(v){var b=D.createElement('button');b.type='button';b.className='mv5-chip';b.setAttribute('data-v',v);b.setAttribute('aria-pressed','false');b.textContent=v;d.appendChild(b)});
+  return d}
+function applyF(){var list=D.getElementById('exlist');if(!list)return;var n=0;
+  [].forEach.call(list.querySelectorAll('a.row.ex'),function(r){
+    var ok=(!fC||r.getAttribute('data-mv5c')===fC)&&(!fM||(r.getAttribute('data-mv5m')||'').indexOf('|'+fM+'|')>-1);
+    r.setAttribute('data-f',ok?'1':'0');if(ok&&r.style.display!=='none')n++});
+  [].forEach.call(list.querySelectorAll('.letter'),function(l){var el=l.nextElementSibling,any=false;
+    while(el&&!el.classList.contains('letter')){if(el.getAttribute('data-f')!=='0'&&el.style.display!=='none')any=true;el=el.nextElementSibling}
+    l.setAttribute('data-f',any?'1':'0')});
+  var ne=D.getElementById('noex');if(ne)ne.hidden=n>0}
+function initFilters(){var q=D.getElementById('q'),list=D.getElementById('exlist');if(!q||!list||D.querySelector('.mv5-flt'))return;
+  var cats={},cnt={};
+  [].forEach.call(list.querySelectorAll('a.row.ex'),function(r){var s=r.querySelector('.tx .s'),p=(s?s.textContent:'').split(' · ');
+    var c=(p[0]||'').trim(),m=(p[1]||'').trim(),ks=matKeys(m);r.setAttribute('data-mv5c',c);r.setAttribute('data-mv5m','|'+ks.join('|')+'|');
+    if(c)cats[c]=1;ks.forEach(function(k){cnt[k]=(cnt[k]||0)+1})});
+  var cs=CATS.filter(function(c){return cats[c]}),ms=MATS.map(function(x){return x[0]}).filter(function(k){return cnt[k]});
+  var w=D.createElement('div');w.className='mv5-flt';w.setAttribute('data-mv5','flt');
+  w.appendChild(group('Categoría','c',cs));w.appendChild(group('Material','m',ms));
+  list.parentNode.insertBefore(w,list);
+  w.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;
+    var g=b.parentNode.getAttribute('data-g'),v=b.getAttribute('data-v');
+    if(g==='c')fC=fC===v?'':v;else fM=fM===v?'':v;var cur=g==='c'?fC:fM;
+    [].forEach.call(b.parentNode.children,function(x){x.setAttribute('aria-pressed',x.getAttribute('data-v')===cur?'true':'false')});
+    applyF()});
+  q.addEventListener('input',applyF);   /* se registra después del handler de la app: corre tras él */
+  applyF()}
+
+/* ---- arranque ---- */
+function init(){injectOled();initFilters();runDash();runSun()}
+D.addEventListener('visibilitychange',function(){if(!D.hidden){applyOled(prefOled());runDash();runSun()}});
+window.addEventListener('hashchange',function(){applyOled(prefOled())});
+window.addEventListener('storage',function(e){if(!e.key||/^rutina_/.test(e.key)){applyOled(prefOled());runDash();runSun()}});
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script></body></html>

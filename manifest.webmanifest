@@ -35,5 +35,17 @@
    "purpose": "maskable"
   }
  ],
+ "shortcuts": [
+  {
+   "name": "Hoy",
+   "short_name": "Hoy",
+   "url": "./#hoy"
+  },
+  {
+   "name": "Temporizador",
+   "short_name": "Temporizador",
+   "url": "./#reloj"
+  }
+ ],
  "id": "./index.html"
 }
